@@ -1,0 +1,16 @@
+{
+ "created_utc": "2026-12-12T05:23:19+00:00",
+ "n": 40,
+ "dev": 25,
+ "test": 15,
+ "test_split_sha256_file": "060ce0addca41c45d559e3a824df90a59284e2b82d8bf0ec595c407f7ff71fef",
+ "by_type": {
+  "exact": 8,
+  "paraphrase": 9,
+  "multi": 5,
+  "conflict": 4,
+  "unanswerable": 9,
+  "restricted": 5
+ },
+ "note": "Test split is frozen: never tune on it. tests/test_golden.py fails if it changes."
+}
