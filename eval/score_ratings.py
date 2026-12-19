@@ -9,6 +9,6 @@ if len(ok) != n:
     raise SystemExit(f"{n - len(ok)} of {n} ratings missing or invalid")
 over = sum(x != "accept" for x in v)
 res = dict(n=n, accept=v.count("accept"), edit=v.count("edit"), reject=v.count("reject"), override_rate=round(over / n, 3),
-           note="Simulated: ratings by the project owner, not by support agents. n=10, so one draft moves the rate by 10 points.")
+           note="Simulated: not rated by support agents. n=10, so one draft moves the rate by 10 points.")
 (R.parent / "results" / "override_rate.json").write_text(json.dumps(res, indent=1))
 print(res)

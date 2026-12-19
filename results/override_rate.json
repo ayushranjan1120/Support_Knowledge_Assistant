@@ -1,0 +1,9 @@
+{
+ "n": 10,
+ "accept": 7,
+ "edit": 3,
+ "reject": 0,
+ "override_rate": 0.3,
+ "note": "Simulated: ratings by the project owner, not by support agents. n=10, so one draft moves the rate by 10 points.",
+ "rated_by": "Claude (AI) acting as the agent, at the owner's request; not a human or a real agent."
+}

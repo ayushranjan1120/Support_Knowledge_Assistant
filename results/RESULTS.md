@@ -15,8 +15,8 @@ Dev = 25 questions (cutoffs were tuned here). Test = 15 questions, run once per 
 | P95 latency, answers that call the model (s) | <= 6 | 7.9 | 5.7 | 10.7 | 7.1 |
 | Cost per query (USD) | - | 0.00034 | 0.00040 | 0.00037 | 0.00241 |
 
-Judge agreement with 15 hand labels: **pending (the owner has not labelled yet), so groundedness numbers are not final**
+Judge agreement with 15 hand labels: 73% (BELOW the 85% bar), labels written by Claude, not a human
 
-Override rate (simulated agent rating of 10 drafts, target <= 30%): **pending**
+Override rate (simulated agent rating of 10 drafts, target <= 30%): 30% (7 accept, 3 edit, 0 reject). Rated by: Claude (AI) acting as the agent, at the owner's request; not a human or a real agent. n=10, so one draft moves the rate by 10 points.
 
 Consistency (5 questions x 3 runs, v2, target >= 90%): 4/5 questions gave the same status and the same cited documents in all 3 runs

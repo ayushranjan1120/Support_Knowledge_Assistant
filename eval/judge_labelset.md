@@ -25,7 +25,7 @@ The Beacon C2 is a compact network camera for indoor and outdoor use.
 - Ask whether anything changed in the last 24 hours.
 ```
 
-Label: 
+Label: y
 
 ## 2. (question G05)
 
@@ -42,7 +42,7 @@ Label:
 **A:** The enrollment token expired (tokens last 24 hours) or the proxy blocks the console. Generate a new enrollment token in the console. Check the proxy settings under Agent > Network.
 ```
 
-Label: 
+Label: y
 
 ## 3. (question G11)
 
@@ -59,7 +59,7 @@ Label:
 **A:** Dead peer detection is too aggressive on lossy links. Open VPN > IPsec > Advanced and set the DPD interval to 30 seconds. Set DPD retries to 5. Upgrade to firmware 2.2 where the rekey bug is fixed.
 ```
 
-Label: 
+Label: y
 
 ## 4. (question G03)
 
@@ -76,7 +76,7 @@ Label:
 **A:** Total PoE draw exceeded the 740 W budget, or one device drew more than 30 W. Open PoE > Status and check the total draw. Set lower priority on non-critical ports. Move high-power devices to a second switch.
 ```
 
-Label: 
+Label: n
 
 ## 5. (question G03)
 
@@ -93,7 +93,7 @@ Switching capacity | 176 Gbps
 Operating temperature | 0 to 45 C
 ```
 
-Label: 
+Label: y
 
 ## 6. (question G13)
 
@@ -110,7 +110,7 @@ Label:
 **A:** Clock skew of more than 5 minutes between the NAS and the domain controller breaks Kerberos. Set the NAS NTP server to the domain controller. Re-join the domain under Directory > Join.
 ```
 
-Label: 
+Label: y
 
 ## 7. (question G20)
 
@@ -125,7 +125,7 @@ Step 2. Select Install. Stack members upgrade one at a time.
 Step 3. Expect about 4 minutes of downtime per member.
 ```
 
-Label: 
+Label: y
 
 ## 8. (question G11)
 
@@ -142,7 +142,7 @@ Label:
 **A:** Dead peer detection is too aggressive on lossy links. Open VPN > IPsec > Advanced and set the DPD interval to 30 seconds. Set DPD retries to 5. Upgrade to firmware 2.2 where the rekey bug is fixed.
 ```
 
-Label: 
+Label: y
 
 ## 9. (question G13)
 
@@ -165,7 +165,7 @@ The Atlas NAS-4 is a four-bay network storage unit with snapshots and directory 
 - Ask whether anything changed in the last 24 hours.
 ```
 
-Label: 
+Label: n
 
 ## 10. (question G18)
 
@@ -180,7 +180,7 @@ Symptom: no internet, VX-100 says E-4021
 Resolution: Fix - cloned the old router MAC and renewed the lease; also upgraded to 2.1
 ```
 
-Label: 
+Label: n
 
 ## 11. (question G10)
 
@@ -200,7 +200,7 @@ Label:
 The VX-300 is a ceiling-mount Wi-Fi access point that supports meshing and runs without a controller.
 ```
 
-Label: 
+Label: y
 
 ## 12. (question G01)
 
@@ -214,7 +214,7 @@ Code | Meaning | Action
 E-4021 | WAN DHCP lease timeout | Check that the cable is in port 5 (labelled WAN). Clone the MAC address of the previous router under WAN > MAC.
 ```
 
-Label: 
+Label: y
 
 ## 13. (question G18)
 
@@ -242,7 +242,7 @@ After the unit restarts, clear the browser cache and sign in again. If you need 
 before you try to install an older image.
 ```
 
-Label: 
+Label: y
 
 ## 14. (question G01)
 
@@ -270,7 +270,7 @@ After the unit restarts, clear the browser cache and sign in again. If you need 
 before you try to install an older image.
 ```
 
-Label: 
+Label: n
 
 ## 15. (question G01)
 
@@ -284,4 +284,4 @@ Code | Meaning | Action
 E-4021 | WAN DHCP lease timeout | Check that the cable is in port 5 (labelled WAN). Clone the MAC address of the previous router under WAN > MAC.
 ```
 
-Label: 
+Label: y

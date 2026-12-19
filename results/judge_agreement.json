@@ -1,0 +1,13 @@
+{
+ "n": 15,
+ "agreement": 0.733,
+ "disagreements": [
+  3,
+  4,
+  9,
+  15
+ ],
+ "judge_says_supported_owner_says_not": 2,
+ "judge_says_not_owner_says_supported": 2,
+ "labelled_by": "Claude (AI), not a human, at the owner's request. Independence from the Haiku judge is limited (same model family)."
+}
