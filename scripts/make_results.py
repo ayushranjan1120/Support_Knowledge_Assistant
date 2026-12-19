@@ -35,6 +35,16 @@ for name, tgt, f in rows:
     L.append(f"| {name} | {tgt} | " + " | ".join(cell(lambda v=v, s=s: f(v, s)) for s in ("dev", "test") for v in ("v1", "v2")) + " |")
 L.append("")
 L.append("Judge agreement with 15 hand labels: " + (f"{agree['agreement']:.0%} ({'meets' if validated else 'BELOW'} the 85% bar), labels written by Claude, not a human" if agree else "**pending (the owner has not labelled yet), so groundedness numbers are not final**"))
+V3, VAL = J("judge_v3_rejudge.json"), J("judge_validation.json")
+if V3 and VAL:
+    ho = VAL["held_out"]
+    L += ["", "Stricter judge v3 (Sonnet, one claim at a time), re-scoring the same saved answers:", "",
+          "| Metric | Target | v1 dev | v2 dev | v1 test | v2 test |", "|---|---|---|---|---|---|",
+          "| Groundedness, judge v3 (conservative lower bound) | >= 0.95 | " + " | ".join(f"{V3[k]['groundedness']:.3f}" for k in ("v1_dev", "v2_dev", "v1_test", "v2_test")) + " |",
+          "| Replies with an unsupported claim, judge v3 | <= 5% | " + " | ".join(f"{V3[k]['replies_with_unsupported']}/{V3[k]['answered_replies']}" for k in ("v1_dev", "v2_dev", "v1_test", "v2_test")) + " |", "",
+          f"Judge v3 on {ho['n']} held-out claims labelled by Claude: {ho['agree']}/{ho['n']} agree ({ho['agreement']:.0%}, below the 85% bar). "
+          f"It passed {ho['unsupported_missed_by_judge']} of {ho['labelled_unsupported']} claims labelled unsupported, and flagged {ho['supported_flagged_by_judge']} of {ho['labelled_supported']} claims labelled supported. "
+          "So it over-flags rather than under-flags, and its groundedness is a lower bound, not a final figure."]
 L.append("")
 L.append("Override rate (simulated agent rating of 10 drafts, target <= 30%): " + (f"{over['override_rate']:.0%} ({over['accept']} accept, {over['edit']} edit, {over['reject']} reject). Rated by: {over['rated_by']} n=10, so one draft moves the rate by 10 points." if over else "**pending**"))
 L.append("")

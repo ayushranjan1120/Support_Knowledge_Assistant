@@ -1,0 +1,172 @@
+{
+ "judge": "v3 (Sonnet, per claim)",
+ "n": 26,
+ "agreement": 0.808,
+ "disagreements": [
+  4,
+  10,
+  16,
+  17,
+  18
+ ],
+ "cost_usd": 0.0638,
+ "labelled_by": "Claude (AI), not a human",
+ "rows": [
+  {
+   "n": 1,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 2,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 3,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 4,
+   "human_label": "y",
+   "judge": false,
+   "agree": false
+  },
+  {
+   "n": 5,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 6,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 7,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 8,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 9,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 10,
+   "human_label": "y",
+   "judge": false,
+   "agree": false
+  },
+  {
+   "n": 11,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 12,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 13,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 14,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 15,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 16,
+   "human_label": "y",
+   "judge": false,
+   "agree": false
+  },
+  {
+   "n": 17,
+   "human_label": "y",
+   "judge": false,
+   "agree": false
+  },
+  {
+   "n": 18,
+   "human_label": "y",
+   "judge": false,
+   "agree": false
+  },
+  {
+   "n": 19,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 20,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 21,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 22,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 23,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 24,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 25,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 26,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  }
+ ]
+}

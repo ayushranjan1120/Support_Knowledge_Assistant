@@ -1,0 +1,34 @@
+{
+ "judge": "v3: Sonnet, one claim at a time, strict rubric (eval/judge2.py)",
+ "labelled_by": "Claude (AI), not a human, at the owner's request",
+ "set_A": {
+  "n": 15,
+  "agreement": 1.0,
+  "note": "Used to design the rubric, so NOT evidence of validity"
+ },
+ "held_out": {
+  "n": 50,
+  "agree": 40,
+  "agreement": 0.8,
+  "labelled_unsupported": 15,
+  "unsupported_missed_by_judge": 0,
+  "labelled_supported": 35,
+  "supported_flagged_by_judge": 10,
+  "note": "12 of the 15 unsupported claims were constructed falsifications (6 per set); set B was also used to refine the rubric once before set C"
+ },
+ "verdict": "Below the 85% bar on held-out claims. Errors are one-directional: it over-flags soft qualifiers, so its groundedness is a conservative lower bound.",
+ "rejudge": "results/judge_v3_rejudge.json",
+ "earlier_judge": {
+  "n": 15,
+  "agreement": 0.733,
+  "disagreements": [
+   3,
+   4,
+   9,
+   15
+  ],
+  "judge_says_supported_owner_says_not": 2,
+  "judge_says_not_owner_says_supported": 2,
+  "labelled_by": "Claude (AI), not a human, at the owner's request. Independence from the Haiku judge is limited (same model family)."
+ }
+}

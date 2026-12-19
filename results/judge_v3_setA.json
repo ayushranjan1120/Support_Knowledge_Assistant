@@ -1,0 +1,100 @@
+{
+ "judge": "v3 (Sonnet, per claim)",
+ "n": 15,
+ "agreement": 1.0,
+ "disagreements": [],
+ "cost_usd": 0.0396,
+ "labelled_by": "Claude (AI), not a human",
+ "rows": [
+  {
+   "n": 1,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 2,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 3,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 4,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 5,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 6,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 7,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 8,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 9,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 10,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 11,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 12,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 13,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  },
+  {
+   "n": 14,
+   "human_label": "n",
+   "judge": false,
+   "agree": true
+  },
+  {
+   "n": 15,
+   "human_label": "y",
+   "judge": true,
+   "agree": true
+  }
+ ]
+}

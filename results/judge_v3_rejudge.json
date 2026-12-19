@@ -1,0 +1,31 @@
+{
+ "v1_dev": {
+  "claims": 42,
+  "supported": 33,
+  "groundedness": 0.786,
+  "replies_with_unsupported": 7,
+  "answered_replies": 11
+ },
+ "v1_test": {
+  "claims": 17,
+  "supported": 12,
+  "groundedness": 0.706,
+  "replies_with_unsupported": 3,
+  "answered_replies": 6
+ },
+ "v2_dev": {
+  "claims": 60,
+  "supported": 43,
+  "groundedness": 0.717,
+  "replies_with_unsupported": 11,
+  "answered_replies": 13
+ },
+ "v2_test": {
+  "claims": 28,
+  "supported": 21,
+  "groundedness": 0.75,
+  "replies_with_unsupported": 4,
+  "answered_replies": 7
+ },
+ "cost_usd": 0.407
+}

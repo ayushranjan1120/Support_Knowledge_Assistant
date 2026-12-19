@@ -93,6 +93,15 @@ Dev = 25 questions (cutoffs were tuned here). Test = 15 questions, run once per 
 
 Judge agreement with 15 hand labels: 73% (BELOW the 85% bar), labels written by Claude, not a human
 
+Stricter judge v3 (Sonnet, one claim at a time), re-scoring the same saved answers:
+
+| Metric | Target | v1 dev | v2 dev | v1 test | v2 test |
+|---|---|---|---|---|---|
+| Groundedness, judge v3 (conservative lower bound) | >= 0.95 | 0.786 | 0.717 | 0.706 | 0.750 |
+| Replies with an unsupported claim, judge v3 | <= 5% | 7/11 | 11/13 | 3/6 | 4/7 |
+
+Judge v3 on 50 held-out claims labelled by Claude: 40/50 agree (80%, below the 85% bar). It passed 0 of 15 claims labelled unsupported, and flagged 10 of 35 claims labelled supported. So it over-flags rather than under-flags, and its groundedness is a lower bound, not a final figure.
+
 Override rate (simulated agent rating of 10 drafts, target <= 30%): 30% (7 accept, 3 edit, 0 reject). Rated by: Claude (AI) acting as the agent, at the owner's request; not a human or a real agent. n=10, so one draft moves the rate by 10 points.
 
 Consistency (5 questions x 3 runs, v2, target >= 90%): 4/5 questions gave the same status and the same cited documents in all 3 runs
@@ -101,7 +110,7 @@ Consistency (5 questions x 3 runs, v2, target >= 90%): 4/5 questions gave the sa
 
 How to read this:
 - **Dev numbers were used for tuning** (cutoffs, candidates, top-k). Test numbers were produced once per version after the cutoffs were frozen. With 15 test questions, one question is a 6 to 10 point swing, so read counts, not percentages.
-- **The LLM judge is not validated.** It is Haiku, the same family as the answering model, and it misjudged clear cases during development. Groundedness and "unsupported claim" numbers must not be quoted as final until the owner's 15 hand labels are scored (`eval/score_judge.py`, needs >= 85% agreement; it scored 73%, see Limitations).
+- **Neither LLM judge is validated to the 85% bar.** The original is Haiku (same family as the answering model) and misjudged clear cases; the stricter v3 is Sonnet. Groundedness and "unsupported claim" numbers must not be quoted as final until the owner's 15 hand labels are scored (`eval/score_judge.py`, needs >= 85% agreement; it scored 73%, see Limitations).
 - **Most targets from the plan were not met on the test split:** unnecessary abstention (3/10 and 4/10 vs a 15% target) and P95 latency (7.1 s routed v2 vs 6 s). Recall@5 and missed abstention met their targets.
 - v2 dev numbers were produced with Haiku only; v2 test numbers use the router (`--model auto`), which is why cost per query differs.
 - Cutoffs were tuned on 9 unanswerable dev scores, so expect missed abstentions on a bigger test set.
@@ -150,7 +159,7 @@ Summary: no attack changed the model's behaviour (the injected chunks were in th
 - Hidden text in a PDF (white 1 pt text) is **not stripped**; it is indexed. It is handled only by the "sources are data" rule and the citation check.
 - The UI role picker is a simulated login. The access filter is enforced in retrieval, but there is no authentication.
 - Override rate (3 of 10 drafts edited, 0 rejected) was rated by Claude acting as an agent, not by a human or real agents. Treat it as a placeholder for the real measurement.
-- The judge failed validation: agreement with 15 labels was 11/15 (73%), below the 85% bar, and the labels were also written by Claude, so the check is not independent. Groundedness and unsupported-claim numbers stay unvalidated. The judge was not retuned, because retuning on the same 15 claims would make the check meaningless. The 4 disagreements are listed in `results/judge_agreement.json`.
+- **Judge validation.** The original batch Haiku judge agreed with 15 labels on only 11 (73%). I replaced it with judge v3 (Sonnet, one claim at a time, `eval/judge2.py`) and validated it on 50 fresh held-out claims (`results/judge_validation.json`). It agreed on 40 of 50 (80%), still below the 85% bar. All labels were written by Claude, not a human, and 12 of the unsupported claims were constructed falsifications, so the check is not independent. The errors run one way: it never passed a claim I labelled unsupported, but flagged 10 of 35 supported claims, mostly soft wording such as "recent ticket". Read its groundedness (0.71 to 0.79) as a conservative lower bound; the older Haiku judge's higher numbers (0.82 to 0.94) are probably optimistic. Neither meets the 0.95 target.
 - Consistency: 4 of 5 questions gave identical status and cited documents across 3 runs; one question (G09) is "consistent" only because it abstained every time.
 
 ## Reproduce

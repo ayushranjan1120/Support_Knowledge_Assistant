@@ -17,6 +17,15 @@ Dev = 25 questions (cutoffs were tuned here). Test = 15 questions, run once per 
 
 Judge agreement with 15 hand labels: 73% (BELOW the 85% bar), labels written by Claude, not a human
 
+Stricter judge v3 (Sonnet, one claim at a time), re-scoring the same saved answers:
+
+| Metric | Target | v1 dev | v2 dev | v1 test | v2 test |
+|---|---|---|---|---|---|
+| Groundedness, judge v3 (conservative lower bound) | >= 0.95 | 0.786 | 0.717 | 0.706 | 0.750 |
+| Replies with an unsupported claim, judge v3 | <= 5% | 7/11 | 11/13 | 3/6 | 4/7 |
+
+Judge v3 on 50 held-out claims labelled by Claude: 40/50 agree (80%, below the 85% bar). It passed 0 of 15 claims labelled unsupported, and flagged 10 of 35 claims labelled supported. So it over-flags rather than under-flags, and its groundedness is a lower bound, not a final figure.
+
 Override rate (simulated agent rating of 10 drafts, target <= 30%): 30% (7 accept, 3 edit, 0 reject). Rated by: Claude (AI) acting as the agent, at the owner's request; not a human or a real agent. n=10, so one draft moves the rate by 10 points.
 
 Consistency (5 questions x 3 runs, v2, target >= 90%): 4/5 questions gave the same status and the same cited documents in all 3 runs
