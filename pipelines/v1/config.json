@@ -1,0 +1,21 @@
+{
+ "name": "v1",
+ "description": "Baseline: dense retrieval only, cosine cutoff, access filter only",
+ "embedding": "bge-small",
+ "search": "dense",
+ "reranker": null,
+ "metadata_boost": false,
+ "conflict_detection": false,
+ "candidates": 30,
+ "rerank_candidates": 0,
+ "top_k": 5,
+ "cutoff": 0.78,
+ "cutoff_type": "cosine",
+ "evidence_budget": 3000,
+ "top_source_reserve": 0.4,
+ "effort": "low",
+ "prompt": "prompt.txt",
+ "cutoffs": {
+  "dense": 0.78
+ }
+}

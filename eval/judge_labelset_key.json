@@ -1,0 +1,107 @@
+[
+ {
+  "n": 1,
+  "question": "G04",
+  "chunk_id": "WIKI-0016#001",
+  "claim": "The sources contain an E-7022 document titled 'IR cut filter stuck' for the Beacon C2, but its content gives no fix or known-issue confirmation; it only lists pre-escalation steps.",
+  "judge_supported": true
+ },
+ {
+  "n": 2,
+  "question": "G05",
+  "chunk_id": "WIKI-0017#000",
+  "claim": "E-8101 is the error shown when VantaOS agent enrollment fails.",
+  "judge_supported": true
+ },
+ {
+  "n": 3,
+  "question": "G11",
+  "chunk_id": "WIKI-0003#000",
+  "claim": "If the problem persists, upgrade to firmware 2.2, where the rekey bug is fixed.",
+  "judge_supported": false
+ },
+ {
+  "n": 4,
+  "question": "G03",
+  "chunk_id": "WIKI-0005#000",
+  "claim": "Each port can deliver up to 30 W; the E-4130 fault is raised when total draw exceeds 740 W or one device draws more than 30 W.",
+  "judge_supported": true
+ },
+ {
+  "n": 5,
+  "question": "G03",
+  "chunk_id": "MAN-VX200#001",
+  "claim": "The 48P model supplies a total PoE budget of 740 W.",
+  "judge_supported": true
+ },
+ {
+  "n": 6,
+  "question": "G13",
+  "chunk_id": "WIKI-0014#000",
+  "claim": "Clock skew of more than 5 minutes between the NAS and the domain controller breaks Kerberos; set the NAS NTP server to the domain controller.",
+  "judge_supported": true
+ },
+ {
+  "n": 7,
+  "question": "G20",
+  "chunk_id": "MAN-VX200#004",
+  "claim": "Select Install; stack members upgrade one at a time.",
+  "judge_supported": true
+ },
+ {
+  "n": 8,
+  "question": "G11",
+  "chunk_id": "WIKI-0003#000",
+  "claim": "Dead peer detection is too aggressive on lossy links, so open VPN > IPsec > Advanced and set the DPD interval to 30 seconds.",
+  "judge_supported": true
+ },
+ {
+  "n": 9,
+  "question": "G13",
+  "chunk_id": "WIKI-0014#001",
+  "claim": "Before changing settings, confirm the firmware version and note it in the ticket, and ask whether anything changed in the last 24 hours.",
+  "judge_supported": true
+ },
+ {
+  "n": 10,
+  "question": "G18",
+  "chunk_id": "TKT-10286#000",
+  "claim": "One past ticket resolved E-4021 by cloning the old router MAC, renewing the lease, and upgrading to 2.1. The MAC clone was a case-specific step, not a general fix.",
+  "judge_supported": false
+ },
+ {
+  "n": 11,
+  "question": "G10",
+  "chunk_id": "WIKI-0007#001",
+  "claim": "Then move the 5 GHz radio to a non-DFS channel in the 36 to 48 range.",
+  "judge_supported": true
+ },
+ {
+  "n": 12,
+  "question": "G01",
+  "chunk_id": "MAN-VX100-v2#007",
+  "claim": "First, check that the cable is in port 5, which is labelled WAN.",
+  "judge_supported": true
+ },
+ {
+  "n": 13,
+  "question": "G18",
+  "chunk_id": "RN-VX100-2.0#000",
+  "claim": "The release notes say this E-4021 issue is fixed in firmware 2.1, so upgrading from 2.0 addresses it.",
+  "judge_supported": true
+ },
+ {
+  "n": 14,
+  "question": "G01",
+  "chunk_id": "RN-VX100-2.0#000",
+  "claim": "Release notes 2.0 say E-4021 can appear without a real WAN fault and that this was fixed in 2.1, so check the firmware version before treating it as a WAN fault.",
+  "judge_supported": false
+ },
+ {
+  "n": 15,
+  "question": "G01",
+  "chunk_id": "MAN-VX100-v2#007",
+  "claim": "If the cable is correct, clone the MAC address of the previous router under WAN > MAC.",
+  "judge_supported": false
+ }
+]

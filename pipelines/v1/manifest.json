@@ -1,0 +1,16 @@
+{
+ "version": "v1",
+ "built_utc": "2026-12-12T06:04:52+00:00",
+ "files": {
+  "chunks.jsonl": "14cc8b13b05cb4d77fb5069acac88926156551476704ada0150244a0b37cfecd",
+  "config.json": "1a34c8b3dac599e961cc4088990992fe99925411516828aab13cc067aed3bd1d",
+  "embeddings.npy": "375223930fcd0b030db9ddc77cd1cbe52a3b15eecac8d047fedb7b60584c5ae3",
+  "prompt.txt": "9307706f110637ac8a72227a7e6793cebd7f36312958eeab09521ae384c4fde1"
+ },
+ "models": {
+  "bge-small": {
+   "repo": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  }
+ }
+}

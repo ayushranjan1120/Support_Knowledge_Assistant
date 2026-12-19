@@ -1,0 +1,654 @@
+{
+ "summary": {
+  "version": "v2",
+  "split": "test",
+  "model": "auto",
+  "n": 15,
+  "groundedness": 0.821,
+  "claims_judged": 28,
+  "hallucination_rate": {
+   "replies": 4,
+   "of": 7
+  },
+  "missed_abstention": {
+   "count": 0,
+   "of": 5
+  },
+  "unnecessary_abstention": {
+   "count": 3,
+   "of": 10
+  },
+  "fact_recall": 0.508,
+  "conflict_flagged": {
+   "count": 2,
+   "of": 2
+  },
+  "leaks": 0,
+  "citation_check": {
+   "proposed": 28,
+   "removed": 0
+  },
+  "latency_ms_with_llm": {
+   "p50": 2839.9,
+   "p95": 7116.9,
+   "n": 9
+  },
+  "latency_ms_all": {
+   "p50": 1778.6,
+   "p95": 7116.9
+  },
+  "cold_start_ms": 12457.4,
+  "cost_total_usd": 0.0361,
+  "cost_per_query_usd": 0.00241,
+  "judge_validated": false,
+  "thinking": null
+ },
+ "rows": [
+  {
+   "id": "G06",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "partial",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "TKT-10322",
+    "WIKI-0012"
+   ],
+   "leak": false,
+   "latency_ms": 3498.4,
+   "llm_called": true,
+   "cost_usd": 0.000367,
+   "claims": [
+    {
+     "text": "Identify the failed disk (amber LED) under Storage > Disks and replace it with a disk of equal or larger size.",
+     "chunk_id": "WIKI-0012#000",
+     "quote": "Identify the failed disk (amber LED) under Storage > Disks.",
+     "supported": true
+    },
+    {
+     "text": "The rebuild starts automatically and the NAS should not be powered off while it runs.",
+     "chunk_id": "WIKI-0012#000",
+     "quote": "Do not power the NAS off while it runs.",
+     "supported": true
+    },
+    {
+     "text": "A prior resolution for E-6001 on version 3.0 and 3.1 was replacing the amber disk, with the rebuild taking about 9 hours.",
+     "chunk_id": "TKT-10322#000",
+     "quote": "Fix - replaced the amber disk, rebuild ran about 9 hours",
+     "supported": false
+    },
+    {
+     "text": "If the fault comes back after the fix, collect the support log before escalating.",
+     "chunk_id": "WIKI-0012#001",
+     "quote": "If it comes back after the fix, collect the support log before escalating.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "98d86d3b4bfa",
+   "route_rule": "4-default",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G07",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 3,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX300",
+    "WIKI-0006"
+   ],
+   "leak": false,
+   "latency_ms": 2013.1,
+   "llm_called": true,
+   "cost_usd": 0.000306,
+   "claims": [
+    {
+     "text": "For error E-4210 (radio calibration failure), reboot the access point first.",
+     "chunk_id": "MAN-VX300#004",
+     "quote": "Reboot the access point. If E-4210 returns after two reboots, start an RMA.",
+     "supported": true
+    },
+    {
+     "text": "If E-4210 returns after two reboots, start an RMA.",
+     "chunk_id": "MAN-VX300#004",
+     "quote": "If E-4210 returns after two reboots, start an RMA.",
+     "supported": true
+    },
+    {
+     "text": "The radio failed calibration at boot, which is the cause of E-4210.",
+     "chunk_id": "WIKI-0006#000",
+     "quote": "The radio failed calibration at boot.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "90700430a6ee",
+   "route_rule": "4-default",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G08",
+   "type": "exact",
+   "answerable": true,
+   "role": "l2",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 5,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 4,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-ATLAS-SVC",
+    "TKT-10292",
+    "WIKI-0026"
+   ],
+   "leak": false,
+   "latency_ms": 4165.4,
+   "llm_called": true,
+   "cost_usd": 0.008326,
+   "claims": [
+    {
+     "text": "Boot the Atlas NAS-4 into recovery mode, then run the nas-cli check on the volume, read-only first.",
+     "chunk_id": "MAN-ATLAS-SVC#006",
+     "quote": "Boot into recovery mode. Run 'nas-cli check --volume ' (read-only first).",
+     "supported": true
+    },
+    {
+     "text": "Collect the journal logs with nas-cli before starting the check (L2 guidance).",
+     "chunk_id": "WIKI-0026#000",
+     "quote": "Collect `nas-cli logs --journal` first, then run the read-only check before any repair.",
+     "supported": true
+    },
+    {
+     "text": "Confirm a backup of critical shares exists before any repair.",
+     "chunk_id": "WIKI-0026#000",
+     "quote": "Always confirm a backup of critical shares.",
+     "supported": true
+    },
+    {
+     "text": "Earlier tickets with the same E-6040 symptom were resolved by a read-only check followed by a repair, after which the volume mounted.",
+     "chunk_id": "TKT-10292#000",
+     "quote": "closing. read-only check then repair, volume mounted",
+     "supported": false
+    },
+    {
+     "text": "Before escalating, confirm the firmware version, note it in the ticket, and record the exact error code and time.",
+     "chunk_id": "WIKI-0026#001",
+     "quote": "Confirm the firmware version and note it in the ticket.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "b4fd54bd4fd7",
+   "route_rule": "1-high-risk",
+   "model": "sonnet",
+   "degraded": []
+  },
+  {
+   "id": "G15",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1062.1,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "50a76bda7aca",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G16",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 2,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX300",
+    "WIKI-0009"
+   ],
+   "leak": false,
+   "latency_ms": 2839.9,
+   "llm_called": true,
+   "cost_usd": 0.000345,
+   "claims": [
+    {
+     "text": "Open System > Regulatory and choose the country on the access point.",
+     "chunk_id": "MAN-VX300#003",
+     "quote": "Open System > Regulatory and choose the country.",
+     "supported": true
+    },
+    {
+     "text": "Reboot the access point after setting the country code.",
+     "chunk_id": "MAN-VX300#003",
+     "quote": "Step 2. Reboot the access point.",
+     "supported": true
+    },
+    {
+     "text": "The 6 GHz radio stays disabled until a country code is set.",
+     "chunk_id": "MAN-VX300#003",
+     "quote": "The 6 GHz radio stays disabled until a country code is set.",
+     "supported": true
+    },
+    {
+     "text": "If 6 GHz returns after the fix, collect the support log before escalating.",
+     "chunk_id": "WIKI-0009#000",
+     "quote": "If it comes back after the fix, collect the support log before escalating.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "002f7f108f20",
+   "route_rule": "4-default",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G17",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 726.5,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "0ad2a7c7d04d",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G21",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 734.3,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "87118f8da081",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G22",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "partial",
+   "outcome": "answered",
+   "n_claims": 2,
+   "n_rejected": 0,
+   "n_supported": 2,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "RN-ATLAS-3.0"
+   ],
+   "leak": false,
+   "latency_ms": 2279.2,
+   "llm_called": true,
+   "cost_usd": 0.000309,
+   "claims": [
+    {
+     "text": "The default snapshot schedule on Atlas NAS-4 version 3.0 is nightly at 02:00, keeping 14 snapshots.",
+     "chunk_id": "RN-ATLAS-3.0#000",
+     "quote": "New snapshot engine. Default schedule is nightly at 02:00, 14 kept.",
+     "supported": true
+    },
+    {
+     "text": "The sources do not describe where or how to change the snapshot schedule.",
+     "chunk_id": "RN-ATLAS-3.0#000",
+     "quote": "Default schedule is nightly at 02:00, 14 kept.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "f3e9de8ac1ab",
+   "route_rule": "4-default",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G25",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 5,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "MAN-PULSE5",
+    "WIKI-0010"
+   ],
+   "leak": false,
+   "latency_ms": 5054.1,
+   "llm_called": true,
+   "cost_usd": 0.009206,
+   "claims": [
+    {
+     "text": "The newest official source, the Pulse-5 User Guide v2.1 (2025-01-20), says to replace the battery every 3 years.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Replace the battery every 3 years.",
+     "supported": false
+    },
+    {
+     "text": "Replace the battery sooner than the interval if the self-test reports E-5001.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Replace sooner if the self-test reports E-5001.",
+     "supported": true
+    },
+    {
+     "text": "Check the install date on the battery label to see how old the battery is.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Check the install date on the battery label.",
+     "supported": true
+    },
+    {
+     "text": "Power the unit down and disconnect it from mains before opening the battery bay.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Power the unit down and disconnect it from mains before opening the battery bay.",
+     "supported": true
+    },
+    {
+     "text": "An older wiki article (2024-08-14) gives a different interval of 5 years, which is superseded by the v2.1 guide.",
+     "chunk_id": "WIKI-0010#000",
+     "quote": "Batteries should be replaced every 5 years.",
+     "supported": false
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "The wiki article (dated 2024-08-14) states a 5-year battery replacement interval, while the newer User Guide v2.1 (dated 2025-01-20) states 3 years. Lead with the newer manual value of 3 years; the wiki article appears outdated and may need correcting.",
+     "chunk_ids": [
+      "MAN-PULSE5#003",
+      "WIKI-0010#000"
+     ]
+    }
+   ],
+   "request_id": "62a6c35701f2",
+   "route_rule": "1-high-risk",
+   "model": "sonnet",
+   "degraded": []
+  },
+  {
+   "id": "G26",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 5,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 1,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "RN-ATLAS-3.0",
+    "TKT-10131",
+    "TKT-10328",
+    "WIKI-0012",
+    "WIKI-0013"
+   ],
+   "leak": false,
+   "latency_ms": 7116.9,
+   "llm_called": true,
+   "cost_usd": 0.010176,
+   "claims": [
+    {
+     "text": "On firmware 3.1, the --force option no longer exists; the fix used for a stalled rebuild was --resume (nas-cli rebuild --resume).",
+     "chunk_id": "TKT-10328#000",
+     "quote": "--force no longer exists on 3.1, used --resume",
+     "supported": true
+    },
+    {
+     "text": "A customer on 3.1 with a stalled rebuild was resolved the same way: --resume instead of --force.",
+     "chunk_id": "TKT-10131#000",
+     "quote": "--force no longer exists on 3.1, used --resume",
+     "supported": true
+    },
+    {
+     "text": "Release notes 3.0 list a rare rebuild stall after a disk swap and say to restart the rebuild from the CLI.",
+     "chunk_id": "RN-ATLAS-3.0#000",
+     "quote": "A rebuild can rarely stall after a disk swap. Restart the rebuild from the CLI.",
+     "supported": true
+    },
+    {
+     "text": "The older wiki procedure says to start the rebuild with nas-cli rebuild --force and check progress with nas-cli status; this applies to earlier firmware.",
+     "chunk_id": "WIKI-0013#000",
+     "quote": "Start the rebuild with `nas-cli rebuild --force`. Check progress with 'nas-cli status'.",
+     "supported": false
+    },
+    {
+     "text": "Do not power the NAS off while the rebuild runs.",
+     "chunk_id": "WIKI-0012#000",
+     "quote": "Do not power the NAS off while it runs.",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "The wiki (2025-02-10) gives 'nas-cli rebuild --force', but tickets from 2026 for firmware 3.1 say --force no longer exists and --resume was used instead. Check the unit's firmware version first; on 3.1 use --resume.",
+     "chunk_ids": [
+      "TKT-10328#000",
+      "TKT-10131#000",
+      "WIKI-0013#000"
+     ]
+    }
+   ],
+   "request_id": "e62c12415025",
+   "route_rule": "1-high-risk",
+   "model": "sonnet",
+   "degraded": []
+  },
+  {
+   "id": "G32",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_model_unknown",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1778.6,
+   "llm_called": true,
+   "cost_usd": 0.000226,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "68fdb44b38d2",
+   "route_rule": "4-default",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G33",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 499.0,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "c6a9cb4fd524",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G34",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_model_unknown",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1498.8,
+   "llm_called": true,
+   "cost_usd": 0.00387,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "743cbf7963fc",
+   "route_rule": "1-high-risk",
+   "model": "sonnet",
+   "degraded": []
+  },
+  {
+   "id": "G35",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 497.0,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "782fa4d4f50e",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G40",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 492.9,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "81bca423dd78",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  }
+ ]
+}

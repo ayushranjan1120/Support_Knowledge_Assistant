@@ -1,0 +1,31 @@
+{
+ "name": "v2",
+ "description": "Hybrid (dense + BM25, RRF) -> cross-encoder -> reranker-score cutoff; conflict pull-in; metadata boost off (no measured gain)",
+ "embedding": "bge-small",
+ "search": "hybrid",
+ "reranker": true,
+ "metadata_boost": false,
+ "conflict_detection": true,
+ "rrf_k": 60,
+ "candidates": 20,
+ "rerank_candidates": 10,
+ "top_k": 5,
+ "cutoff": 2.9702,
+ "cutoff_type": "reranker_logit",
+ "evidence_budget": 3000,
+ "top_source_reserve": 0.4,
+ "effort": "low",
+ "prompt": "prompt.txt",
+ "thinking": null,
+ "thinking_by_model": {
+  "haiku": "disabled",
+  "sonnet": "between_tools"
+ },
+ "cutoffs": {
+  "reranker": 2.9702,
+  "hybrid": 0.0324,
+  "bm25": 16.5698
+ },
+ "reranker_timeout_s": 2.0,
+ "daily_limit_usd": 2.0
+}

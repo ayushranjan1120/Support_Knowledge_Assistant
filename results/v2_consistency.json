@@ -1,0 +1,169 @@
+{
+ "version": "v2",
+ "questions": 5,
+ "runs_each": 3,
+ "consistent": 4,
+ "rows": [
+  {
+   "id": "G01",
+   "type": "exact",
+   "question": "Customer's VX-100 is showing E-4021 on the WAN page. What does it mean and what do I do?",
+   "runs": [
+    {
+     "status": "answered",
+     "docs": [
+      "RN-VX100-2.0",
+      "WIKI-0002"
+     ],
+     "n": 5
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "RN-VX100-2.0",
+      "WIKI-0002"
+     ],
+     "n": 5
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "RN-VX100-2.0",
+      "WIKI-0002"
+     ],
+     "n": 6
+    }
+   ],
+   "consistent": true,
+   "mean_doc_jaccard": 1.0
+  },
+  {
+   "id": "G09",
+   "type": "paraphrase",
+   "question": "Customer's internet died and the router light is red. The log says the ISP rejected the login. What should I check?",
+   "runs": [
+    {
+     "status": "unknown",
+     "docs": [],
+     "n": 0
+    },
+    {
+     "status": "unknown",
+     "docs": [],
+     "n": 0
+    },
+    {
+     "status": "unknown",
+     "docs": [],
+     "n": 0
+    }
+   ],
+   "consistent": true,
+   "mean_doc_jaccard": 0.0
+  },
+  {
+   "id": "G18",
+   "type": "multi",
+   "question": "A VX-100 on firmware 2.0 sometimes shows E-4021 even though the WAN is fine. Cause and fix?",
+   "runs": [
+    {
+     "status": "answered",
+     "docs": [
+      "RN-VX100-2.0",
+      "TKT-10286",
+      "WIKI-0002"
+     ],
+     "n": 6
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "RN-VX100-2.0",
+      "WIKI-0002"
+     ],
+     "n": 6
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "RN-VX100-2.0",
+      "TKT-10286",
+      "WIKI-0002"
+     ],
+     "n": 5
+    }
+   ],
+   "consistent": false,
+   "mean_doc_jaccard": 0.778
+  },
+  {
+   "id": "G23",
+   "type": "conflict",
+   "question": "What's the factory reset procedure for the VX-100? The customer is on 2.2.",
+   "runs": [
+    {
+     "status": "answered",
+     "docs": [
+      "MAN-VX100-v2",
+      "RN-VX100-2.0",
+      "TKT-10115"
+     ],
+     "n": 5
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "MAN-VX100-v2",
+      "RN-VX100-2.0",
+      "TKT-10115"
+     ],
+     "n": 5
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "MAN-VX100-v2",
+      "RN-VX100-2.0",
+      "TKT-10115"
+     ],
+     "n": 5
+    }
+   ],
+   "consistent": true,
+   "mean_doc_jaccard": 1.0
+  },
+  {
+   "id": "G02",
+   "type": "exact",
+   "question": "E-4012 on a VX-100-E, what's the fix?",
+   "runs": [
+    {
+     "status": "answered",
+     "docs": [
+      "TKT-10110",
+      "WIKI-0001"
+     ],
+     "n": 5
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "TKT-10110",
+      "WIKI-0001"
+     ],
+     "n": 4
+    },
+    {
+     "status": "answered",
+     "docs": [
+      "TKT-10110",
+      "WIKI-0001"
+     ],
+     "n": 4
+    }
+   ],
+   "consistent": true,
+   "mean_doc_jaccard": 1.0
+  }
+ ]
+}

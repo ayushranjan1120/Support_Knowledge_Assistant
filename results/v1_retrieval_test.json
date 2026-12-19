@@ -1,0 +1,439 @@
+{
+ "version": "v1",
+ "split": "test",
+ "config": {
+  "name": "v1",
+  "description": "Baseline: dense retrieval only, cosine cutoff, access filter only",
+  "embedding": "bge-small",
+  "search": "dense",
+  "reranker": null,
+  "metadata_boost": false,
+  "conflict_detection": false,
+  "candidates": 30,
+  "rerank_candidates": 0,
+  "top_k": 5,
+  "cutoff": 0.78,
+  "cutoff_type": "cosine",
+  "evidence_budget": 3000,
+  "top_source_reserve": 0.4,
+  "effort": "low",
+  "prompt": "prompt.txt",
+  "cutoffs": {
+   "dense": 0.78
+  }
+ },
+ "summary": {
+  "n": 15,
+  "n_answerable": 10,
+  "recall_at_5": 0.95,
+  "precision_at_5": 0.74,
+  "mrr": 0.95,
+  "leaks": 0,
+  "by_type": {
+   "conflict": {
+    "n": 2,
+    "recall_at_5": 0.75,
+    "precision_at_5": 0.4
+   },
+   "exact": {
+    "n": 3,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.867
+   },
+   "multi": {
+    "n": 2,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.8
+   },
+   "paraphrase": {
+    "n": 3,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.8
+   }
+  },
+  "abstention_at_cutoff": {
+   "cutoff": 0.78,
+   "missed": 2,
+   "n_should_abstain": 5,
+   "unnecessary": 4,
+   "n_should_answer": 10
+  }
+ },
+ "rows": [
+  {
+   "id": "G06",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.8030012845993042,
+   "docs": [
+    "TKT-10322",
+    "TKT-10187",
+    "WIKI-0012",
+    "WIKI-0014",
+    "WIKI-0012"
+   ],
+   "chunk_ids": [
+    "TKT-10322#000",
+    "TKT-10187#000",
+    "WIKI-0012#001",
+    "WIKI-0014#001",
+    "WIKI-0012#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G07",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.8731863498687744,
+   "docs": [
+    "WIKI-0006",
+    "MAN-VX300",
+    "TKT-10282",
+    "TKT-10291",
+    "TKT-10058"
+   ],
+   "chunk_ids": [
+    "WIKI-0006#000",
+    "MAN-VX300#004",
+    "TKT-10282#000",
+    "TKT-10291#000",
+    "TKT-10058#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G08",
+   "type": "exact",
+   "answerable": true,
+   "role": "l2",
+   "split": "test",
+   "top_score": 0.8507830500602722,
+   "docs": [
+    "TKT-10141",
+    "TKT-10292",
+    "MAN-ATLAS-SVC",
+    "WIKI-0026",
+    "WIKI-0026"
+   ],
+   "chunk_ids": [
+    "TKT-10141#000",
+    "TKT-10292#000",
+    "MAN-ATLAS-SVC#006",
+    "WIKI-0026#001",
+    "WIKI-0026#000"
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G15",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7541208267211914,
+   "docs": [
+    "TKT-10213",
+    "WIKI-0017",
+    "TKT-10237",
+    "WIKI-0017",
+    "TKT-10207"
+   ],
+   "chunk_ids": [
+    "TKT-10213#000",
+    "WIKI-0017#001",
+    "TKT-10237#000",
+    "WIKI-0017#000",
+    "TKT-10207#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G16",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7533279657363892,
+   "docs": [
+    "WIKI-0009",
+    "TKT-10058",
+    "TKT-10268",
+    "MAN-VX300",
+    "WIKI-0007"
+   ],
+   "chunk_ids": [
+    "WIKI-0009#000",
+    "TKT-10058#000",
+    "TKT-10268#000",
+    "MAN-VX300#003",
+    "WIKI-0007#001"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G17",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.6680637001991272,
+   "docs": [
+    "TKT-10063",
+    "WIKI-0018",
+    "TKT-10007",
+    "WIKI-0018",
+    "TKT-10314"
+   ],
+   "chunk_ids": [
+    "TKT-10063#000",
+    "WIKI-0018#000",
+    "TKT-10007#000",
+    "WIKI-0018#001",
+    "TKT-10314#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G21",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7667573094367981,
+   "docs": [
+    "TKT-10244",
+    "MAN-PULSE5",
+    "WIKI-0011",
+    "TKT-10210",
+    "TKT-10276"
+   ],
+   "chunk_ids": [
+    "TKT-10244#000",
+    "MAN-PULSE5#005",
+    "WIKI-0011#001",
+    "TKT-10210#000",
+    "TKT-10276#000"
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G22",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.8760883808135986,
+   "docs": [
+    "TKT-10145",
+    "TKT-10301",
+    "RN-ATLAS-3.0",
+    "WIKI-0013",
+    "WIKI-0014"
+   ],
+   "chunk_ids": [
+    "TKT-10145#000",
+    "TKT-10301#000",
+    "RN-ATLAS-3.0#000",
+    "WIKI-0013#001",
+    "WIKI-0014#001"
+   ],
+   "recall": 1.0,
+   "precision": 0.6,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G25",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.8716975450515747,
+   "docs": [
+    "WIKI-0010",
+    "MAN-PULSE5",
+    "TKT-10014",
+    "TKT-10077",
+    "WIKI-0023"
+   ],
+   "chunk_ids": [
+    "WIKI-0010#000",
+    "MAN-PULSE5#003",
+    "TKT-10014#000",
+    "TKT-10077#000",
+    "WIKI-0023#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.4,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G26",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.8055224418640137,
+   "docs": [
+    "TKT-10131",
+    "WIKI-0013",
+    "TKT-10328",
+    "RN-ATLAS-3.0",
+    "WIKI-0013"
+   ],
+   "chunk_ids": [
+    "TKT-10131#000",
+    "WIKI-0013#000",
+    "TKT-10328#000",
+    "RN-ATLAS-3.0#000",
+    "WIKI-0013#001"
+   ],
+   "recall": 0.5,
+   "precision": 0.4,
+   "rr": 0.5,
+   "leak": false
+  },
+  {
+   "id": "G32",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7838813066482544,
+   "docs": [
+    "WIKI-0024",
+    "WIKI-0009",
+    "WIKI-0006",
+    "WIKI-0008",
+    "WIKI-0007"
+   ],
+   "chunk_ids": [
+    "WIKI-0024#001",
+    "WIKI-0009#001",
+    "WIKI-0006#001",
+    "WIKI-0008#001",
+    "WIKI-0007#001"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G33",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7447196245193481,
+   "docs": [
+    "TKT-10127",
+    "TKT-10201",
+    "MAN-VX200",
+    "MAN-VX200",
+    "WIKI-0005"
+   ],
+   "chunk_ids": [
+    "TKT-10127#000",
+    "TKT-10201#000",
+    "MAN-VX200#001",
+    "MAN-VX200#004",
+    "WIKI-0005#001"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G34",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7806577682495117,
+   "docs": [
+    "WIKI-0019",
+    "TKT-10196",
+    "WIKI-0019",
+    "TKT-10038",
+    "WIKI-0018"
+   ],
+   "chunk_ids": [
+    "WIKI-0019#000",
+    "TKT-10196#000",
+    "WIKI-0019#001",
+    "TKT-10038#000",
+    "WIKI-0018#001"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G35",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.7189795970916748,
+   "docs": [
+    "WIKI-0016",
+    "RN-BEACON-1.8",
+    "WIKI-0015",
+    "WIKI-0016",
+    "TKT-10026"
+   ],
+   "chunk_ids": [
+    "WIKI-0016#001",
+    "RN-BEACON-1.8#000",
+    "WIKI-0015#001",
+    "WIKI-0016#000",
+    "TKT-10026#000"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G40",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.6585968732833862,
+   "docs": [
+    "WIKI-0022",
+    "WIKI-0018",
+    "WIKI-0019",
+    "WIKI-0017",
+    "WIKI-0021"
+   ],
+   "chunk_ids": [
+    "WIKI-0022#000",
+    "WIKI-0018#001",
+    "WIKI-0019#001",
+    "WIKI-0017#001",
+    "WIKI-0021#000"
+   ],
+   "leak": false
+  }
+ ]
+}

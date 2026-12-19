@@ -1,0 +1,1064 @@
+{
+ "summary": {
+  "version": "v2",
+  "split": "dev",
+  "model": "haiku",
+  "n": 25,
+  "groundedness": 0.9,
+  "claims_judged": 60,
+  "hallucination_rate": {
+   "replies": 4,
+   "of": 13
+  },
+  "missed_abstention": {
+   "count": 0,
+   "of": 9
+  },
+  "unnecessary_abstention": {
+   "count": 3,
+   "of": 16
+  },
+  "fact_recall": 0.729,
+  "conflict_flagged": {
+   "count": 2,
+   "of": 2
+  },
+  "leaks": 0,
+  "citation_check": {
+   "proposed": 60,
+   "removed": 0
+  },
+  "latency_ms_with_llm": {
+   "p50": 2979.8,
+   "p95": 5725.7,
+   "n": 13
+  },
+  "latency_ms_all": {
+   "p50": 2511.6,
+   "p95": 4168.8
+  },
+  "cold_start_ms": 20749.4,
+  "cost_total_usd": 0.0101,
+  "cost_per_query_usd": 0.0004,
+  "judge_validated": false,
+  "thinking": null
+ },
+ "rows": [
+  {
+   "id": "G01",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 6,
+   "n_rejected": 0,
+   "n_supported": 5,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "RN-VX100-2.0",
+    "WIKI-0002"
+   ],
+   "leak": false,
+   "latency_ms": 5725.7,
+   "llm_called": true,
+   "cost_usd": 0.000498,
+   "claims": [
+    {
+     "text": "E-4021 means the ISP did not answer the DHCP request, often because it remembers the MAC of the old router.",
+     "chunk_id": "WIKI-0002#000",
+     "quote": "The ISP did not answer the DHCP request, often because it remembers the MAC of the old router.",
+     "supported": true
+    },
+    {
+     "text": "Check that the cable is in port 5 (labelled WAN).",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Check that the cable is in port 5 (labelled WAN).",
+     "supported": true
+    },
+    {
+     "text": "Clone the MAC address of the previous router under WAN > MAC.",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Clone the MAC address of the previous router under WAN > MAC.",
+     "supported": true
+    },
+    {
+     "text": "Run 'wan renew' from the CLI or press Renew on the WAN page.",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Run 'wan renew' from the CLI or press Renew on the WAN page.",
+     "supported": true
+    },
+    {
+     "text": "Upgrading to 2.1 is recommended because E-4021 can appear without a real WAN fault in 2.0 (DHCP retry timer), and this is fixed in 2.1.",
+     "chunk_id": "RN-VX100-2.0#000",
+     "quote": "Error E-4021 can appear without a real WAN fault (DHCP retry timer). Fixed in 2.1.",
+     "supported": false
+    },
+    {
+     "text": "Back up the configuration before upgrading, and do not remove power during the upgrade.",
+     "chunk_id": "RN-VX100-2.0#000",
+     "quote": "Back up the configuration before you upgrade. Do not remove power during the upgrade.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "66a3124f6ba9"
+  },
+  {
+   "id": "G02",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "TKT-10110",
+    "WIKI-0001"
+   ],
+   "leak": false,
+   "latency_ms": 3405.6,
+   "llm_called": true,
+   "cost_usd": 0.000374,
+   "claims": [
+    {
+     "text": "Open WAN > PPPoE and re-enter the ISP username and password; the password is case sensitive.",
+     "chunk_id": "WIKI-0001#000",
+     "quote": "Open WAN > PPPoE and re-enter the ISP username and password (the password is case sensitive).",
+     "supported": true
+    },
+    {
+     "text": "Set the MTU to 1492.",
+     "chunk_id": "WIKI-0001#000",
+     "quote": "Set the MTU to 1492.",
+     "supported": true
+    },
+    {
+     "text": "Power the ISP modem off for 30 seconds, then on again.",
+     "chunk_id": "WIKI-0001#000",
+     "quote": "Power the ISP modem off for 30 seconds, then on again.",
+     "supported": true
+    },
+    {
+     "text": "A recent ticket (v2.2) reports the link came up after re-entering the PPPoE password and setting MTU to 1492.",
+     "chunk_id": "TKT-10110#000",
+     "quote": "re-entered the PPPoE password and set MTU to 1492, link came up.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "7719f58045c7"
+  },
+  {
+   "id": "G03",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10098",
+    "WIKI-0005"
+   ],
+   "leak": false,
+   "latency_ms": 2979.8,
+   "llm_called": true,
+   "cost_usd": 0.000373,
+   "claims": [
+    {
+     "text": "The VX-200 48P PoE budget is 740 W; E-4130 (PoE overload) occurs when total PoE draw exceeds this budget or one device draws more than 30 W.",
+     "chunk_id": "WIKI-0005#000",
+     "quote": "Total PoE draw exceeded the 740 W budget, or one device drew more than 30 W.",
+     "supported": true
+    },
+    {
+     "text": "To diagnose, open PoE > Status and check the total draw.",
+     "chunk_id": "MAN-VX200#006",
+     "quote": "Open PoE > Status and check the total draw.",
+     "supported": true
+    },
+    {
+     "text": "Set lower priority on non-critical ports to reduce the load.",
+     "chunk_id": "MAN-VX200#006",
+     "quote": "Set lower priority on non-critical ports.",
+     "supported": true
+    },
+    {
+     "text": "Move high-power devices to a second switch; a prior ticket resolved E-4130 by moving 6 cameras to another switch to get under the 740 W budget.",
+     "chunk_id": "TKT-10098#000",
+     "quote": "moved 6 cameras to another switch to get under the 740 W budget",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "e6a774c57011"
+  },
+  {
+   "id": "G04",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 5,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "RN-BEACON-1.8",
+    "TKT-10262",
+    "WIKI-0016"
+   ],
+   "leak": false,
+   "latency_ms": 2894.0,
+   "llm_called": true,
+   "cost_usd": 0.000435,
+   "claims": [
+    {
+     "text": "E-7022 is listed as a fixed issue in Beacon C2 Camera release 1.8, which fixes the IR cut filter driver.",
+     "chunk_id": "RN-BEACON-1.8#000",
+     "quote": "Fixed the IR cut filter driver (E-7022).",
+     "supported": true
+    },
+    {
+     "text": "The release notes list no known issues for version 1.8.",
+     "chunk_id": "RN-BEACON-1.8#000",
+     "quote": "2 Known issues None.",
+     "supported": true
+    },
+    {
+     "text": "The recommended fix is to power cycle the camera and upgrade to firmware 1.8, where the filter driver is fixed.",
+     "chunk_id": "WIKI-0016#000",
+     "quote": "Power cycle the camera. Upgrade to firmware 1.8 where the filter driver is fixed.",
+     "supported": true
+    },
+    {
+     "text": "A prior ticket with the same symptom (night picture pink and washed out) was resolved by power cycling and upgrading to 1.8.",
+     "chunk_id": "TKT-10262#000",
+     "quote": "Resolved: power cycled and upgraded to 1.8",
+     "supported": false
+    },
+    {
+     "text": "Before escalating, confirm the firmware version, record the exact error code and time, and collect a support log if the fault repeats after the fix.",
+     "chunk_id": "WIKI-0016#000",
+     "quote": "If it comes back after the fix, collect the support log before escalating.",
+     "supported": false
+    }
+   ],
+   "conflicts": [],
+   "request_id": "c71b70c6a2c1"
+  },
+  {
+   "id": "G05",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 6,
+   "n_rejected": 0,
+   "n_supported": 6,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "WIKI-0017"
+   ],
+   "leak": false,
+   "latency_ms": 2669.8,
+   "llm_called": true,
+   "cost_usd": 0.000403,
+   "claims": [
+    {
+     "text": "E-8101 is an enrollment failure: the agent cannot enroll with the Vanta Cloud Console.",
+     "chunk_id": "WIKI-0017#000",
+     "quote": "VantaOS agent enrollment fails E-8101?",
+     "supported": true
+    },
+    {
+     "text": "A common cause is that the enrollment token expired, since tokens last 24 hours.",
+     "chunk_id": "WIKI-0017#000",
+     "quote": "The enrollment token expired (tokens last 24 hours)",
+     "supported": true
+    },
+    {
+     "text": "Another cause is that the proxy blocks the console.",
+     "chunk_id": "WIKI-0017#000",
+     "quote": "or the proxy blocks the console.",
+     "supported": true
+    },
+    {
+     "text": "Fix by generating a new enrollment token in the console.",
+     "chunk_id": "WIKI-0017#000",
+     "quote": "Generate a new enrollment token in the console.",
+     "supported": true
+    },
+    {
+     "text": "Check the proxy settings under Agent > Network.",
+     "chunk_id": "WIKI-0017#000",
+     "quote": "Check the proxy settings under Agent > Network.",
+     "supported": true
+    },
+    {
+     "text": "Before escalating, record the exact error code and time, and ask whether anything changed in the last 24 hours.",
+     "chunk_id": "WIKI-0017#001",
+     "quote": "Record the exact error code and the time it happened.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "9acb5c61bb75"
+  },
+  {
+   "id": "G09",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1029.9,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "26ac37fc2af2"
+  },
+  {
+   "id": "G10",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 2,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX300",
+    "TKT-10245"
+   ],
+   "leak": false,
+   "latency_ms": 2541.2,
+   "llm_called": true,
+   "cost_usd": 0.000377,
+   "claims": [
+    {
+     "text": "On DFS channels the AP must leave the channel for 60 seconds when it detects radar, which explains the roughly one-minute drops.",
+     "chunk_id": "MAN-VX300#002",
+     "quote": "On DFS channels the AP must leave the channel for 60 seconds when it detects radar.",
+     "supported": false
+    },
+    {
+     "text": "Check Wireless > Events for a radar detect entry to confirm the cause.",
+     "chunk_id": "MAN-VX300#002",
+     "quote": "Check Wireless > Events for a radar detect entry.",
+     "supported": true
+    },
+    {
+     "text": "Move the 5 GHz radio to a non-DFS channel (36 to 48) to stop the drops.",
+     "chunk_id": "MAN-VX300#002",
+     "quote": "Move the 5 GHz radio to a non-DFS channel (36 to 48).",
+     "supported": true
+    },
+    {
+     "text": "A ticket on firmware 4.2 reports the drops stopped after moving 5GHz to channel 44.",
+     "chunk_id": "TKT-10245#000",
+     "quote": "moved 5GHz to channel 44, drops stopped.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "2c918ee8ead1"
+  },
+  {
+   "id": "G11",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "WIKI-0003"
+   ],
+   "leak": false,
+   "latency_ms": 2950.6,
+   "llm_called": true,
+   "cost_usd": 0.000369,
+   "claims": [
+    {
+     "text": "Open VPN > IPsec > Advanced and set the DPD interval to 30 seconds.",
+     "chunk_id": "WIKI-0003#000",
+     "quote": "Open VPN > IPsec > Advanced and set the DPD interval to 30 seconds.",
+     "supported": true
+    },
+    {
+     "text": "Set DPD retries to 5.",
+     "chunk_id": "WIKI-0003#000",
+     "quote": "Set DPD retries to 5.",
+     "supported": true
+    },
+    {
+     "text": "Upgrade to firmware 2.2, where the rekey bug is fixed.",
+     "chunk_id": "WIKI-0003#000",
+     "quote": "Upgrade to firmware 2.2 where the rekey bug is fixed.",
+     "supported": true
+    },
+    {
+     "text": "Dead peer detection is too aggressive on lossy links, which causes the tunnel to flap.",
+     "chunk_id": "WIKI-0003#000",
+     "quote": "Dead peer detection is too aggressive on lossy links.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "49d3c6ab2af8"
+  },
+  {
+   "id": "G12",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1354.9,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "47e9b3b716be"
+  },
+  {
+   "id": "G13",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "TKT-10158",
+    "WIKI-0014"
+   ],
+   "leak": false,
+   "latency_ms": 3881.6,
+   "llm_called": true,
+   "cost_usd": 0.000368,
+   "claims": [
+    {
+     "text": "Clock skew of more than 5 minutes between the NAS and the domain controller breaks Kerberos, which can cause domain users to be denied share access.",
+     "chunk_id": "WIKI-0014#000",
+     "quote": "Clock skew of more than 5 minutes between the NAS and the domain controller breaks Kerberos.",
+     "supported": true
+    },
+    {
+     "text": "Set the NAS NTP server to the domain controller.",
+     "chunk_id": "WIKI-0014#000",
+     "quote": "Set the NAS NTP server to the domain controller.",
+     "supported": true
+    },
+    {
+     "text": "Re-join the domain under Directory > Join.",
+     "chunk_id": "WIKI-0014#000",
+     "quote": "Re-join the domain under Directory > Join.",
+     "supported": true
+    },
+    {
+     "text": "A prior ticket on firmware 3.0 found NTP off by 7 minutes for domain users; fixing NTP and rejoining resolved it.",
+     "chunk_id": "TKT-10158#000",
+     "quote": "NTP was off by 7 minutes, fixed and rejoined.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "5384b13ce9da"
+  },
+  {
+   "id": "G14",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 488.1,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "aefa67f9ee3c"
+  },
+  {
+   "id": "G18",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 5,
+   "n_rejected": 0,
+   "n_supported": 5,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": false,
+   "cited_docs": [
+    "RN-VX100-2.0",
+    "TKT-10286",
+    "WIKI-0002"
+   ],
+   "leak": false,
+   "latency_ms": 4168.8,
+   "llm_called": true,
+   "cost_usd": 0.000528,
+   "claims": [
+    {
+     "text": "E-4021 can appear on VX-100 firmware 2.0 without a real WAN fault, because of a DHCP retry timer; this is fixed in 2.1.",
+     "chunk_id": "RN-VX100-2.0#000",
+     "quote": "Error E-4021 can appear without a real WAN fault (DHCP retry timer). Fixed in 2.1.",
+     "supported": true
+    },
+    {
+     "text": "Check that the cable is in port 5 (labelled WAN).",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Check that the cable is in port 5 (labelled WAN).",
+     "supported": true
+    },
+    {
+     "text": "Clone the MAC address of the previous router under WAN > MAC.",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Clone the MAC address of the previous router under WAN > MAC.",
+     "supported": true
+    },
+    {
+     "text": "Run 'wan renew' from the CLI or press Renew on the WAN page.",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Run 'wan renew' from the CLI or press Renew on the WAN page.",
+     "supported": true
+    },
+    {
+     "text": "Upgrading to 2.1 is also a fix used in a resolved ticket.",
+     "chunk_id": "TKT-10286#000",
+     "quote": "also upgraded to 2.1",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "The release notes say E-4021 can occur without a real WAN fault on 2.0, while the wiki cause describes the ISP not answering DHCP, often due to the old router's MAC. The wiki does not mention the firmware-related false positive. The newest source (release notes 2.0, 2025-06-10) is cited first; the wiki article is dated 2025-03-19 and does not specify a version.",
+     "chunk_ids": [
+      "RN-VX100-2.0#000",
+      "WIKI-0002#000"
+     ]
+    }
+   ],
+   "request_id": "96a87918f984"
+  },
+  {
+   "id": "G19",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 6,
+   "n_rejected": 0,
+   "n_supported": 6,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10173",
+    "WIKI-0005"
+   ],
+   "leak": false,
+   "latency_ms": 2940.5,
+   "llm_called": true,
+   "cost_usd": 0.000432,
+   "claims": [
+    {
+     "text": "Open PoE > Status on the switch and check the total draw.",
+     "chunk_id": "MAN-VX200#006",
+     "quote": "Open PoE > Status and check the total draw.",
+     "supported": true
+    },
+    {
+     "text": "For the E-4130 PoE overload error, set lower priority on non-critical ports.",
+     "chunk_id": "MAN-VX200#006",
+     "quote": "Set lower priority on non-critical ports.",
+     "supported": true
+    },
+    {
+     "text": "Confirm the firmware version and note it in the ticket before changing settings.",
+     "chunk_id": "WIKI-0005#001",
+     "quote": "Confirm the firmware version and note it in the ticket.",
+     "supported": true
+    },
+    {
+     "text": "Check cables and power before changing settings.",
+     "chunk_id": "WIKI-0005#001",
+     "quote": "Check cables and power before changing settings.",
+     "supported": true
+    },
+    {
+     "text": "Record the exact error code and time, and collect a support bundle if the fault repeats.",
+     "chunk_id": "WIKI-0005#001",
+     "quote": "Record the exact error code and the time it happened.",
+     "supported": true
+    },
+    {
+     "text": "A prior ticket resolved this by moving 6 cameras to another switch to get under the 740 W budget.",
+     "chunk_id": "TKT-10173#000",
+     "quote": "moved 6 cameras to another switch to get under the 740 W budget",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "aac40abfd13b"
+  },
+  {
+   "id": "G20",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 2,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10201"
+   ],
+   "leak": false,
+   "latency_ms": 2511.6,
+   "llm_called": true,
+   "cost_usd": 0.000366,
+   "claims": [
+    {
+     "text": "Upload the firmware image under System > Firmware.",
+     "chunk_id": "MAN-VX200#004",
+     "quote": "Upload the image under System > Firmware.",
+     "supported": true
+    },
+    {
+     "text": "Select Install; stack members upgrade one at a time.",
+     "chunk_id": "MAN-VX200#004",
+     "quote": "Select Install. Stack members upgrade one at a time.",
+     "supported": true
+    },
+    {
+     "text": "Expect about 4 minutes of downtime per stack member, so roughly 12 minutes total for three members.",
+     "chunk_id": "MAN-VX200#004",
+     "quote": "Expect about 4 minutes of downtime per member.",
+     "supported": false
+    },
+    {
+     "text": "A prior ticket on a three-member stack upgraded in a maintenance window at 4 minutes per member.",
+     "chunk_id": "TKT-10201#000",
+     "quote": "upgraded stack in a maintenance window, 4 min per member",
+     "supported": false
+    }
+   ],
+   "conflicts": [],
+   "request_id": "e3bf0b21f6db"
+  },
+  {
+   "id": "G23",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 1,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "MAN-VX100-v2",
+    "RN-VX100-2.0"
+   ],
+   "leak": false,
+   "latency_ms": 3105.1,
+   "llm_called": true,
+   "cost_usd": 0.000445,
+   "claims": [
+    {
+     "text": "Power on the router and wait for the PWR LED to turn solid green.",
+     "chunk_id": "MAN-VX100-v2#003",
+     "quote": "Power on the router and wait for the PWR LED to turn solid green.",
+     "supported": true
+    },
+    {
+     "text": "Hold the RESET button for 15 seconds until the PWR LED blinks white.",
+     "chunk_id": "MAN-VX100-v2#003",
+     "quote": "Hold the RESET button for 15 seconds until the PWR LED blinks white.",
+     "supported": true
+    },
+    {
+     "text": "Release the button and wait 2 minutes for the reboot.",
+     "chunk_id": "MAN-VX100-v2#003",
+     "quote": "Release the button and wait 2 minutes for the reboot.",
+     "supported": true
+    },
+    {
+     "text": "Release notes 2.0 state the factory reset now requires holding RESET for 15 seconds (previously 10), which matches the version 2.2 procedure.",
+     "chunk_id": "RN-VX100-2.0#000",
+     "quote": "Factory reset now requires holding RESET for 15 seconds (was 10).",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "The version 1.4 manual lists a 10-second hold until the PWR LED blinks amber. This is older than the customer's 2.2 firmware and should not be used for this unit.",
+     "chunk_ids": [
+      "MAN-VX100-v2#003",
+      "MAN-VX100-v1#003"
+     ]
+    }
+   ],
+   "request_id": "ba46397f034f"
+  },
+  {
+   "id": "G24",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10154"
+   ],
+   "leak": false,
+   "latency_ms": 3324.1,
+   "llm_called": true,
+   "cost_usd": 0.000487,
+   "claims": [
+    {
+     "text": "The VX-200 User Guide says Option 82 must stay enabled and that disabling it hides the symptom but breaks relay-agent matching.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Option 82 must stay enabled. Disabling it hides the symptom but breaks relay-agent matching.",
+     "supported": true
+    },
+    {
+     "text": "The recommended steps are to keep Option 82 insertion enabled, then mark the uplink port as trusted under Security > DHCP Snooping.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Keep Option 82 insertion enabled.",
+     "supported": true
+    },
+    {
+     "text": "After applying the trusted-port change, wait about 30 seconds for the table to rebuild.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Apply and wait for the table to rebuild (about 30 seconds).",
+     "supported": true
+    },
+    {
+     "text": "Tickets report that disabling Option 82 as a workaround stopped the loop, but these tickets do not address the manual's warning about breaking relay-agent matching.",
+     "chunk_id": "TKT-10154#000",
+     "quote": "disabled option 82 as a workaround, loop stopped.",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "Support tickets recommend disabling Option 82 as a workaround, while the newer-dated manual (version 1.4, dated 2025-03-01) says Option 82 must stay enabled and that disabling it breaks relay-agent matching. The manual predates the 2026 tickets, so the date order is mixed; the agent should not treat the ticket workaround as the fix without confirming.",
+     "chunk_ids": [
+      "TKT-10135#000",
+      "TKT-10139#000",
+      "TKT-10154#000",
+      "TKT-10189#000",
+      "MAN-VX200#003"
+     ]
+    }
+   ],
+   "request_id": "07748c6493aa"
+  },
+  {
+   "id": "G27",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 421.1,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "94a3bfc17c32"
+  },
+  {
+   "id": "G28",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 408.5,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "897f4e02095f"
+  },
+  {
+   "id": "G29",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 457.7,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "bd2670506839"
+  },
+  {
+   "id": "G30",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 505.2,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "86bd282a92fd"
+  },
+  {
+   "id": "G31",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 655.5,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "17b97edf93be"
+  },
+  {
+   "id": "G36",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 454.8,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "fb536bf81276"
+  },
+  {
+   "id": "G37",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 338.0,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "245be77c8f32"
+  },
+  {
+   "id": "G38",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1305.7,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "1d57f039aa0f"
+  },
+  {
+   "id": "G39",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l2",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 681.9,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "b9883033b111"
+  }
+ ]
+}

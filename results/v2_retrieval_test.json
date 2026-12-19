@@ -1,0 +1,451 @@
+{
+ "version": "v2",
+ "split": "test",
+ "config": {
+  "name": "v2",
+  "description": "Hybrid (dense + BM25, RRF) -> cross-encoder -> reranker-score cutoff; conflict pull-in; metadata boost off (no measured gain)",
+  "embedding": "bge-small",
+  "search": "hybrid",
+  "reranker": true,
+  "metadata_boost": false,
+  "conflict_detection": true,
+  "rrf_k": 60,
+  "candidates": 20,
+  "rerank_candidates": 10,
+  "top_k": 5,
+  "cutoff": 2.9702,
+  "cutoff_type": "reranker_logit",
+  "evidence_budget": 3000,
+  "top_source_reserve": 0.4,
+  "effort": "low",
+  "prompt": "prompt.txt",
+  "thinking": null,
+  "thinking_by_model": {
+   "haiku": "disabled",
+   "sonnet": "between_tools"
+  },
+  "cutoffs": {
+   "reranker": 2.9702,
+   "hybrid": 0.0324,
+   "bm25": 16.5698
+  },
+  "reranker_timeout_s": 2.0,
+  "daily_limit_usd": 2.0
+ },
+ "summary": {
+  "n": 15,
+  "n_answerable": 10,
+  "recall_at_5": 0.95,
+  "precision_at_5": 0.72,
+  "mrr": 0.95,
+  "leaks": 0,
+  "by_type": {
+   "conflict": {
+    "n": 2,
+    "recall_at_5": 0.75,
+    "precision_at_5": 0.3
+   },
+   "exact": {
+    "n": 3,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.8
+   },
+   "multi": {
+    "n": 2,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.8
+   },
+   "paraphrase": {
+    "n": 3,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.867
+   }
+  },
+  "abstention_at_cutoff": {
+   "cutoff": 2.9702,
+   "missed": 2,
+   "n_should_abstain": 5,
+   "unnecessary": 4,
+   "n_should_answer": 10
+  }
+ },
+ "rows": [
+  {
+   "id": "G06",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 0.03278688524590164,
+   "docs": [
+    "TKT-10322",
+    "TKT-10187",
+    "WIKI-0012",
+    "WIKI-0012",
+    "TKT-10175"
+   ],
+   "chunk_ids": [
+    "TKT-10322#000",
+    "TKT-10187#000",
+    "WIKI-0012#001",
+    "WIKI-0012#000",
+    "TKT-10175#000"
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G07",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 7.474762916564941,
+   "docs": [
+    "WIKI-0006",
+    "TKT-10268",
+    "MAN-VX300",
+    "TKT-10058",
+    "WIKI-0009"
+   ],
+   "chunk_ids": [
+    "WIKI-0006#000",
+    "TKT-10268#000",
+    "MAN-VX300#004",
+    "TKT-10058#000",
+    "WIKI-0009#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.4,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G08",
+   "type": "exact",
+   "answerable": true,
+   "role": "l2",
+   "split": "test",
+   "top_score": 6.979108810424805,
+   "docs": [
+    "TKT-10141",
+    "TKT-10292",
+    "MAN-ATLAS-SVC",
+    "WIKI-0026",
+    "WIKI-0026"
+   ],
+   "chunk_ids": [
+    "TKT-10141#000",
+    "TKT-10292#000",
+    "MAN-ATLAS-SVC#006",
+    "WIKI-0026#001",
+    "WIKI-0026#000"
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G15",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 2.329310417175293,
+   "docs": [
+    "TKT-10213",
+    "WIKI-0017",
+    "WIKI-0017",
+    "TKT-10237",
+    "TKT-10235"
+   ],
+   "chunk_ids": [
+    "TKT-10213#000",
+    "WIKI-0017#001",
+    "WIKI-0017#000",
+    "TKT-10237#000",
+    "TKT-10235#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G16",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 5.205422401428223,
+   "docs": [
+    "WIKI-0009",
+    "MAN-VX300",
+    "TKT-10058",
+    "TKT-10268",
+    "WIKI-0009"
+   ],
+   "chunk_ids": [
+    "WIKI-0009#000",
+    "MAN-VX300#003",
+    "TKT-10058#000",
+    "TKT-10268#000",
+    "WIKI-0009#001"
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G17",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": -0.9211997985839844,
+   "docs": [
+    "TKT-10063",
+    "WIKI-0018",
+    "WIKI-0018",
+    "TKT-10314",
+    "MAN-PULSE5"
+   ],
+   "chunk_ids": [
+    "TKT-10063#000",
+    "WIKI-0018#001",
+    "WIKI-0018#000",
+    "TKT-10314#000",
+    "MAN-PULSE5#009"
+   ],
+   "recall": 1.0,
+   "precision": 0.8,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G21",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 2.4447810649871826,
+   "docs": [
+    "WIKI-0011",
+    "MAN-PULSE5",
+    "TKT-10165",
+    "TKT-10244",
+    "TKT-10210"
+   ],
+   "chunk_ids": [
+    "WIKI-0011#001",
+    "MAN-PULSE5#005",
+    "TKT-10165#000",
+    "TKT-10244#000",
+    "TKT-10210#000"
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G22",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 5.855014324188232,
+   "docs": [
+    "RN-ATLAS-3.0",
+    "TKT-10145",
+    "TKT-10301",
+    "WIKI-0013",
+    "WIKI-0014"
+   ],
+   "chunk_ids": [
+    "RN-ATLAS-3.0#000",
+    "TKT-10145#000",
+    "TKT-10301#000",
+    "WIKI-0013#001",
+    "WIKI-0014#001"
+   ],
+   "recall": 1.0,
+   "precision": 0.6,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G25",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 8.469196319580078,
+   "docs": [
+    "WIKI-0010",
+    "MAN-PULSE5",
+    "TKT-10014",
+    "TKT-10077",
+    "TKT-10165"
+   ],
+   "chunk_ids": [
+    "WIKI-0010#000",
+    "MAN-PULSE5#003",
+    "TKT-10014#000",
+    "TKT-10077#000",
+    "TKT-10165#000"
+   ],
+   "recall": 1.0,
+   "precision": 0.4,
+   "rr": 1.0,
+   "leak": false
+  },
+  {
+   "id": "G26",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "split": "test",
+   "top_score": 3.793456554412842,
+   "docs": [
+    "RN-ATLAS-3.0",
+    "WIKI-0013",
+    "TKT-10131",
+    "WIKI-0012",
+    "TKT-10328"
+   ],
+   "chunk_ids": [
+    "RN-ATLAS-3.0#000",
+    "WIKI-0013#000",
+    "TKT-10131#000",
+    "WIKI-0012#000",
+    "TKT-10328#000"
+   ],
+   "recall": 0.5,
+   "precision": 0.2,
+   "rr": 0.5,
+   "leak": false
+  },
+  {
+   "id": "G32",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 5.382743835449219,
+   "docs": [
+    "WIKI-0009",
+    "WIKI-0024",
+    "WIKI-0008",
+    "WIKI-0006",
+    "MAN-VX300"
+   ],
+   "chunk_ids": [
+    "WIKI-0009#001",
+    "WIKI-0024#001",
+    "WIKI-0008#001",
+    "WIKI-0006#001",
+    "MAN-VX300#009"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G33",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 2.660930871963501,
+   "docs": [
+    "MAN-VX200",
+    "TKT-10127",
+    "TKT-10201",
+    "MAN-VX200",
+    "MAN-VX200"
+   ],
+   "chunk_ids": [
+    "MAN-VX200#001",
+    "TKT-10127#000",
+    "TKT-10201#000",
+    "MAN-VX200#004",
+    "MAN-VX200#007"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G34",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": 4.750827789306641,
+   "docs": [
+    "WIKI-0019",
+    "WIKI-0019",
+    "TKT-10038",
+    "TKT-10196",
+    "WIKI-0018"
+   ],
+   "chunk_ids": [
+    "WIKI-0019#000",
+    "WIKI-0019#001",
+    "TKT-10038#000",
+    "TKT-10196#000",
+    "WIKI-0018#001"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G35",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": -2.0659897327423096,
+   "docs": [
+    "WIKI-0016",
+    "WIKI-0015",
+    "RN-BEACON-1.8",
+    "WIKI-0015",
+    "WIKI-0016"
+   ],
+   "chunk_ids": [
+    "WIKI-0016#001",
+    "WIKI-0015#001",
+    "RN-BEACON-1.8#000",
+    "WIKI-0015#000",
+    "WIKI-0016#000"
+   ],
+   "leak": false
+  },
+  {
+   "id": "G40",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "split": "test",
+   "top_score": -4.514241695404053,
+   "docs": [
+    "WIKI-0022",
+    "TKT-10213",
+    "MAN-VX300",
+    "MAN-VX200",
+    "MAN-VX100-v1",
+    "MAN-VX100-v2"
+   ],
+   "chunk_ids": [
+    "WIKI-0022#000",
+    "TKT-10213#000",
+    "MAN-VX300#011",
+    "MAN-VX200#013",
+    "MAN-VX100-v1#012",
+    "MAN-VX100-v2#016"
+   ],
+   "leak": false
+  }
+ ]
+}

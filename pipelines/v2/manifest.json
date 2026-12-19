@@ -1,0 +1,20 @@
+{
+ "version": "v2",
+ "built_utc": "2026-12-12T06:08:59+00:00",
+ "files": {
+  "chunks.jsonl": "14cc8b13b05cb4d77fb5069acac88926156551476704ada0150244a0b37cfecd",
+  "config.json": "1ddccac43eba6c0d4ca52967c22f35a458d32a4c011b7dd81d87bb9dd2e6e28d",
+  "embeddings.npy": "375223930fcd0b030db9ddc77cd1cbe52a3b15eecac8d047fedb7b60584c5ae3",
+  "prompt.txt": "9307706f110637ac8a72227a7e6793cebd7f36312958eeab09521ae384c4fde1"
+ },
+ "models": {
+  "bge-small": {
+   "repo": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "reranker": {
+   "repo": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+  }
+ }
+}

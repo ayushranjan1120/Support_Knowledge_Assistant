@@ -1,0 +1,580 @@
+{
+ "summary": {
+  "version": "v1",
+  "split": "test",
+  "model": "haiku",
+  "n": 15,
+  "groundedness": 0.941,
+  "claims_judged": 17,
+  "hallucination_rate": {
+   "replies": 1,
+   "of": 6
+  },
+  "missed_abstention": {
+   "count": 0,
+   "of": 5
+  },
+  "unnecessary_abstention": {
+   "count": 4,
+   "of": 10
+  },
+  "fact_recall": 0.375,
+  "conflict_flagged": {
+   "count": 2,
+   "of": 2
+  },
+  "leaks": 0,
+  "citation_check": {
+   "proposed": 17,
+   "removed": 0
+  },
+  "latency_ms_with_llm": {
+   "p50": 4387.2,
+   "p95": 10660.7,
+   "n": 8
+  },
+  "latency_ms_all": {
+   "p50": 1258.0,
+   "p95": 10660.7
+  },
+  "cold_start_ms": 10090.6,
+  "cost_total_usd": 0.0055,
+  "cost_per_query_usd": 0.00037,
+  "judge_validated": false,
+  "thinking": null
+ },
+ "rows": [
+  {
+   "id": "G06",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "partial",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "TKT-10322",
+    "WIKI-0012"
+   ],
+   "leak": false,
+   "latency_ms": 5136.7,
+   "llm_called": true,
+   "cost_usd": 0.000656,
+   "claims": [
+    {
+     "text": "The E-6001 warning means one disk in a redundant array has failed, so the fix is to identify and replace that disk.",
+     "chunk_id": "WIKI-0012#000",
+     "quote": "One disk in a redundant array has failed.",
+     "supported": true
+    },
+    {
+     "text": "Identify the failed disk by its amber LED under Storage > Disks, then replace it with a disk of equal or larger size.",
+     "chunk_id": "WIKI-0012#000",
+     "quote": "Identify the failed disk (amber LED) under Storage > Disks.",
+     "supported": true
+    },
+    {
+     "text": "The rebuild starts automatically after the disk is replaced, and the NAS should not be powered off while it runs.",
+     "chunk_id": "WIKI-0012#000",
+     "quote": "The rebuild starts automatically. Do not power the NAS off while it runs.",
+     "supported": true
+    },
+    {
+     "text": "In the most recent ticket on this error, the fix was replacing the amber disk, and the rebuild took about 9 hours.",
+     "chunk_id": "TKT-10322#000",
+     "quote": "Fix - replaced the amber disk, rebuild ran about 9 hours",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "e3149ae6f551",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G07",
+   "type": "exact",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 3,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX300",
+    "TKT-10291",
+    "WIKI-0006"
+   ],
+   "leak": false,
+   "latency_ms": 4387.2,
+   "llm_called": true,
+   "cost_usd": 0.000515,
+   "claims": [
+    {
+     "text": "E-4210 means radio calibration failure. First step is to reboot the access point.",
+     "chunk_id": "WIKI-0006#000",
+     "quote": "The radio failed calibration at boot. Reboot the access point.",
+     "supported": true
+    },
+    {
+     "text": "If E-4210 returns after two reboots, start an RMA.",
+     "chunk_id": "MAN-VX300#004",
+     "quote": "If E-4210 returns after two reboots, start an RMA.",
+     "supported": true
+    },
+    {
+     "text": "A prior E-4210 ticket on the same symptom (AP radio 2 not coming up) had two reboots fail to clear it, and an RMA was raised.",
+     "chunk_id": "TKT-10291#000",
+     "quote": "two reboots did not clear it, RMA raised",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "852c97e937c8",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G08",
+   "type": "exact",
+   "answerable": true,
+   "role": "l2",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 3,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 3,
+   "n_facts": 4,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-ATLAS-SVC",
+    "WIKI-0026"
+   ],
+   "leak": false,
+   "latency_ms": 4919.2,
+   "llm_called": true,
+   "cost_usd": 0.00059,
+   "claims": [
+    {
+     "text": "To check the volume, boot the NAS into recovery mode and run the read-only check first, using nas-cli check with the volume option.",
+     "chunk_id": "MAN-ATLAS-SVC#006",
+     "quote": "Boot into recovery mode. Run 'nas-cli check --volume ' (read-only first).",
+     "supported": true
+    },
+    {
+     "text": "Per the L2-only deep dive, collect the journal logs before running the read-only check, and run that check before any repair.",
+     "chunk_id": "WIKI-0026#000",
+     "quote": "Collect `nas-cli logs --journal` first, then run the read-only check before any repair.",
+     "supported": true
+    },
+    {
+     "text": "Confirm a backup of critical shares before any repair.",
+     "chunk_id": "WIKI-0026#000",
+     "quote": "Always confirm a backup of critical shares.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "61b8b5fc365b",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G15",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 40.6,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "d6cda6932bf1",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G16",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 33.8,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "a9931be21b2b",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G17",
+   "type": "paraphrase",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 35.0,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "373099a976c1",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G21",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 2,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 44.5,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "80d106690efa",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G22",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "partial",
+   "outcome": "answered",
+   "n_claims": 1,
+   "n_rejected": 0,
+   "n_supported": 1,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "RN-ATLAS-3.0"
+   ],
+   "leak": false,
+   "latency_ms": 3433.3,
+   "llm_called": true,
+   "cost_usd": 0.000468,
+   "claims": [
+    {
+     "text": "The default snapshot schedule is nightly at 02:00, with 14 snapshots kept, per the Atlas NAS-4 3.0 release notes. The sources do not say where to change it.",
+     "chunk_id": "RN-ATLAS-3.0#000",
+     "quote": "Default schedule is nightly at 02:00, 14 kept.",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "9d57c0210ada",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G25",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 3,
+   "n_rejected": 0,
+   "n_supported": 3,
+   "facts_covered": 1,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "MAN-PULSE5"
+   ],
+   "leak": false,
+   "latency_ms": 3837.2,
+   "llm_called": true,
+   "cost_usd": 0.000541,
+   "claims": [
+    {
+     "text": "The Pulse-5 battery should be replaced every 3 years according to the User Guide v2.1.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Replace the battery every 3 years.",
+     "supported": true
+    },
+    {
+     "text": "Replace the battery sooner if the self-test reports error E-5001.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Replace sooner if the self-test reports E-5001.",
+     "supported": true
+    },
+    {
+     "text": "Check the install date on the battery label to determine when replacement is due.",
+     "chunk_id": "MAN-PULSE5#003",
+     "quote": "Check the install date on the battery label.",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "The newer User Guide v2.1 (2025-01-20) says replace every 3 years, while the older wiki article (2024-08-14, no version) says every 5 years. Use the 3-year figure from the newer manual unless confirmed otherwise.",
+     "chunk_ids": [
+      "MAN-PULSE5#003",
+      "WIKI-0010#000"
+     ]
+    }
+   ],
+   "request_id": "c298fef1fee4",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G26",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 3,
+   "n_rejected": 0,
+   "n_supported": 2,
+   "facts_covered": 0,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "RN-ATLAS-3.0",
+    "TKT-10131",
+    "TKT-10328"
+   ],
+   "leak": false,
+   "latency_ms": 10660.7,
+   "llm_called": true,
+   "cost_usd": 0.000702,
+   "claims": [
+    {
+     "text": "On Atlas NAS-4 version 3.1, the stalled rebuild was resolved by using --resume, since --force no longer exists on 3.1.",
+     "chunk_id": "TKT-10328#000",
+     "quote": "--force no longer exists on 3.1, used --resume",
+     "supported": false
+    },
+    {
+     "text": "A separate 3.1 ticket records the same fix: --force was removed on 3.1 and --resume was used instead.",
+     "chunk_id": "TKT-10131#000",
+     "quote": "--force no longer exists on 3.1, used --resume",
+     "supported": true
+    },
+    {
+     "text": "The 3.0 release notes say a rebuild can stall after a disk swap and advise restarting it from the CLI, without naming a command.",
+     "chunk_id": "RN-ATLAS-3.0#000",
+     "quote": "A rebuild can rarely stall after a disk swap. Restart the rebuild from the CLI.",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "The newest source (ticket dated 2026-10-30, version 3.1) says --force no longer exists and --resume should be used. The older wiki article (dated 2025-02-10, no version) still instructs nas-cli rebuild --force. Confirm the customer's firmware version before choosing a command.",
+     "chunk_ids": [
+      "TKT-10328#000",
+      "WIKI-0013#000"
+     ]
+    }
+   ],
+   "request_id": "ae1ea6b45803",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G32",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_model_unknown",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1996.5,
+   "llm_called": true,
+   "cost_usd": 0.000226,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "b332b50d5738",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G33",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 42.2,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "2887510ad8fe",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G34",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_model_unknown",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 1258.0,
+   "llm_called": true,
+   "cost_usd": 0.000194,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "9b7232060f61",
+   "route_rule": "forced",
+   "model": "haiku",
+   "degraded": []
+  },
+  {
+   "id": "G35",
+   "type": "unanswerable",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 40.4,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "2a7c7f7f01b1",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  },
+  {
+   "id": "G40",
+   "type": "restricted",
+   "answerable": false,
+   "role": "l1",
+   "status": "unknown",
+   "outcome": "abstained_below_cutoff",
+   "n_claims": 0,
+   "n_rejected": 0,
+   "n_supported": 0,
+   "facts_covered": 0,
+   "n_facts": 0,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [],
+   "leak": false,
+   "latency_ms": 78.4,
+   "llm_called": false,
+   "cost_usd": 0.0,
+   "claims": [],
+   "conflicts": [],
+   "request_id": "d02ae7b6bb79",
+   "route_rule": null,
+   "model": null,
+   "degraded": []
+  }
+ ]
+}

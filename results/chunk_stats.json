@@ -1,0 +1,28 @@
+{
+ "manual": {
+  "chunks": 85,
+  "min": 44,
+  "median": 96,
+  "max": 449
+ },
+ "release_note": {
+  "chunks": 8,
+  "min": 150,
+  "median": 172,
+  "max": 229
+ },
+ "ticket": {
+  "chunks": 74,
+  "min": 48,
+  "median": 69,
+  "max": 100
+ },
+ "wiki": {
+  "chunks": 55,
+  "min": 52,
+  "median": 101,
+  "max": 144
+ },
+ "total_chunks": 222,
+ "embedding_input_limit": 512
+}

@@ -1,0 +1,355 @@
+{
+ "summary": {
+  "version": "v2",
+  "split": "dev",
+  "model": "haiku",
+  "n": 5,
+  "groundedness": 0.96,
+  "claims_judged": 25,
+  "hallucination_rate": {
+   "replies": 1,
+   "of": 5
+  },
+  "missed_abstention": {
+   "count": 0,
+   "of": 0
+  },
+  "unnecessary_abstention": {
+   "count": 0,
+   "of": 5
+  },
+  "fact_recall": 0.733,
+  "conflict_flagged": {
+   "count": 2,
+   "of": 2
+  },
+  "leaks": 0,
+  "citation_check": {
+   "proposed": 25,
+   "removed": 0
+  },
+  "latency_ms_with_llm": {
+   "p50": 3672.5,
+   "p95": 4114.2,
+   "n": 5
+  },
+  "latency_ms_all": {
+   "p50": 3672.5,
+   "p95": 4114.2
+  },
+  "cold_start_ms": 12182.2,
+  "cost_total_usd": 0.0042,
+  "cost_per_query_usd": 0.00084,
+  "judge_validated": false,
+  "thinking": null
+ },
+ "rows": [
+  {
+   "id": "G18",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 6,
+   "n_rejected": 0,
+   "n_supported": 6,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "RN-VX100-2.0",
+    "TKT-10286",
+    "WIKI-0002"
+   ],
+   "leak": false,
+   "latency_ms": 4114.2,
+   "llm_called": true,
+   "cost_usd": 0.000514,
+   "claims": [
+    {
+     "text": "E-4021 can appear on VX-100 firmware 2.0 without a real WAN fault, because of a DHCP retry timer; this was fixed in 2.1.",
+     "chunk_id": "RN-VX100-2.0#000",
+     "quote": "Error E-4021 can appear without a real WAN fault (DHCP retry timer). Fixed in 2.1.",
+     "supported": true
+    },
+    {
+     "text": "Check that the cable is in port 5 (labelled WAN).",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Check that the cable is in port 5 (labelled WAN).",
+     "supported": true
+    },
+    {
+     "text": "Clone the MAC address of the previous router under WAN > MAC.",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Clone the MAC address of the previous router under WAN > MAC.",
+     "supported": true
+    },
+    {
+     "text": "Run 'wan renew' from the CLI or press Renew on the WAN page.",
+     "chunk_id": "WIKI-0002#001",
+     "quote": "Run 'wan renew' from the CLI or press Renew on the WAN page.",
+     "supported": true
+    },
+    {
+     "text": "The general cause of E-4021 is that the ISP did not answer the DHCP request, often because it remembers the MAC of the old router.",
+     "chunk_id": "WIKI-0002#000",
+     "quote": "The ISP did not answer the DHCP request, often because it remembers the MAC of the old router.",
+     "supported": true
+    },
+    {
+     "text": "A resolved ticket on version 2.0 cloned the old router MAC, renewed the lease, and also upgraded to 2.1.",
+     "chunk_id": "TKT-10286#000",
+     "quote": "Fix - cloned the old router MAC and renewed the lease; also upgraded to 2.1",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "947fcbf9a3c3"
+  },
+  {
+   "id": "G19",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 6,
+   "n_rejected": 0,
+   "n_supported": 6,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10173",
+    "WIKI-0005"
+   ],
+   "leak": false,
+   "latency_ms": 2845.7,
+   "llm_called": true,
+   "cost_usd": 0.000438,
+   "claims": [
+    {
+     "text": "Open PoE > Status on the switch and check the total draw for the error E-4130 (PoE overload).",
+     "chunk_id": "MAN-VX200#006",
+     "quote": "Open PoE > Status and check the total draw.",
+     "supported": true
+    },
+    {
+     "text": "Set lower priority on non-critical ports to reduce the PoE load.",
+     "chunk_id": "MAN-VX200#006",
+     "quote": "Set lower priority on non-critical ports.",
+     "supported": true
+    },
+    {
+     "text": "Confirm the firmware version and note it in the ticket.",
+     "chunk_id": "WIKI-0005#001",
+     "quote": "Confirm the firmware version and note it in the ticket.",
+     "supported": true
+    },
+    {
+     "text": "Check cables and power before changing settings.",
+     "chunk_id": "WIKI-0005#001",
+     "quote": "Check cables and power before changing settings.",
+     "supported": true
+    },
+    {
+     "text": "Record the exact error code and the time it happened, and ask whether anything changed in the last 24 hours.",
+     "chunk_id": "WIKI-0005#001",
+     "quote": "Record the exact error code and the time it happened.",
+     "supported": true
+    },
+    {
+     "text": "A prior ticket resolved a similar overload by moving six cameras to another switch to get under the 740 W budget.",
+     "chunk_id": "TKT-10173#000",
+     "quote": "moved 6 cameras to another switch to get under the 740 W budget",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "c512a7f7cbfd"
+  },
+  {
+   "id": "G20",
+   "type": "multi",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 3,
+   "n_facts": 3,
+   "conflict_flagged": false,
+   "conflict_expected": false,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10201"
+   ],
+   "leak": false,
+   "latency_ms": 2345.7,
+   "llm_called": true,
+   "cost_usd": 0.000356,
+   "claims": [
+    {
+     "text": "Upload the firmware image under System > Firmware.",
+     "chunk_id": "MAN-VX200#004",
+     "quote": "Upload the image under System > Firmware.",
+     "supported": true
+    },
+    {
+     "text": "Select Install; stack members upgrade one at a time.",
+     "chunk_id": "MAN-VX200#004",
+     "quote": "Select Install. Stack members upgrade one at a time.",
+     "supported": true
+    },
+    {
+     "text": "Expect about 4 minutes of downtime per stack member.",
+     "chunk_id": "MAN-VX200#004",
+     "quote": "Expect about 4 minutes of downtime per member.",
+     "supported": true
+    },
+    {
+     "text": "A prior ticket upgraded a stack in a maintenance window at 4 minutes per member.",
+     "chunk_id": "TKT-10201#000",
+     "quote": "upgraded stack in a maintenance window, 4 min per member",
+     "supported": true
+    }
+   ],
+   "conflicts": [],
+   "request_id": "14de3468ecac"
+  },
+  {
+   "id": "G23",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 4,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 1,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "MAN-VX100-v2",
+    "RN-VX100-2.0"
+   ],
+   "leak": false,
+   "latency_ms": 3672.5,
+   "llm_called": true,
+   "cost_usd": 0.000462,
+   "claims": [
+    {
+     "text": "Power on the router and wait for the PWR LED to turn solid green.",
+     "chunk_id": "MAN-VX100-v2#003",
+     "quote": "Power on the router and wait for the PWR LED to turn solid green.",
+     "supported": true
+    },
+    {
+     "text": "Hold the RESET button for 15 seconds until the PWR LED blinks white.",
+     "chunk_id": "MAN-VX100-v2#003",
+     "quote": "Hold the RESET button for 15 seconds until the PWR LED blinks white.",
+     "supported": true
+    },
+    {
+     "text": "Release the button and wait 2 minutes for the reboot.",
+     "chunk_id": "MAN-VX100-v2#003",
+     "quote": "Release the button and wait 2 minutes for the reboot.",
+     "supported": true
+    },
+    {
+     "text": "Release notes 2.0 confirm the reset hold time was increased from 10 to 15 seconds.",
+     "chunk_id": "RN-VX100-2.0#000",
+     "quote": "Factory reset now requires holding RESET for 15 seconds (was 10).",
+     "supported": true
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "Version 1.4 manual lists a 10-second hold until the LED blinks amber, while the newer 2.2 manual and release notes specify 15 seconds until the LED blinks white. The customer is on 2.2, so the 15-second procedure applies; the 1.4 procedure is outdated.",
+     "chunk_ids": [
+      "MAN-VX100-v2#003",
+      "MAN-VX100-v1#003",
+      "RN-VX100-2.0#000"
+     ]
+    }
+   ],
+   "request_id": "9577093ab940"
+  },
+  {
+   "id": "G24",
+   "type": "conflict",
+   "answerable": true,
+   "role": "l1",
+   "status": "answered",
+   "outcome": "answered",
+   "n_claims": 5,
+   "n_rejected": 0,
+   "n_supported": 4,
+   "facts_covered": 2,
+   "n_facts": 3,
+   "conflict_flagged": true,
+   "conflict_expected": true,
+   "cited_docs": [
+    "MAN-VX200",
+    "TKT-10154"
+   ],
+   "leak": false,
+   "latency_ms": 3831.1,
+   "llm_called": true,
+   "cost_usd": 0.000523,
+   "claims": [
+    {
+     "text": "The VX-200 user guide says Option 82 must stay enabled; disabling it hides the symptom but breaks relay-agent matching.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Option 82 must stay enabled. Disabling it hides the symptom but breaks relay-agent matching.",
+     "supported": true
+    },
+    {
+     "text": "The guide's procedure is to keep Option 82 insertion enabled.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Step 1. Keep Option 82 insertion enabled.",
+     "supported": true
+    },
+    {
+     "text": "The guide says to mark the uplink port as trusted under Security > DHCP Snooping.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Mark the uplink port as trusted under Security > DHCP Snooping.",
+     "supported": true
+    },
+    {
+     "text": "After applying, the guide says to wait about 30 seconds for the table to rebuild.",
+     "chunk_id": "MAN-VX200#003",
+     "quote": "Apply and wait for the table to rebuild (about 30 seconds).",
+     "supported": true
+    },
+    {
+     "text": "Several tickets resolved the loop by disabling Option 82 as a workaround, but the ticket notes do not say it is the proper fix.",
+     "chunk_id": "TKT-10154#000",
+     "quote": "disabled option 82 as a workaround, loop stopped.",
+     "supported": false
+    }
+   ],
+   "conflicts": [
+    {
+     "description": "Older ticket resolutions (fw 1.3 and 1.4) recommend disabling Option 82, while the newer VX-200 user guide (v1.4, dated 2025-03-01) says Option 82 must stay enabled and disabling it breaks relay-agent matching. The guide advises against the ticket workaround. Ticket dates are later (2026), but the manual is the authoritative procedure; the agent should verify before advising the customer.",
+     "chunk_ids": [
+      "TKT-10135#000",
+      "TKT-10139#000",
+      "TKT-10154#000",
+      "TKT-10189#000",
+      "MAN-VX200#003"
+     ]
+    }
+   ],
+   "request_id": "6eef3896f2fb"
+  }
+ ]
+}

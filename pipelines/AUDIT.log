@@ -1,0 +1,6 @@
+{"ts": "2026-12-12T06:15:15+00:00", "who": "operator", "from_": "v2", "to": "v2", "why": "evidence run: ensure v2"}
+{"ts": "2026-12-12T06:15:21+00:00", "who": "operator", "from_": "v2", "to": "v1", "why": "demo: show retrieval change"}
+{"ts": "2026-12-12T06:15:28+00:00", "who": "operator", "from_": "v1", "to": "v2", "why": "demo complete"}
+{"ts": "2026-12-19T03:11:13+00:00", "who": "operator", "from_": "v2", "to": "v2", "why": "evidence run: ensure v2"}
+{"ts": "2026-12-19T03:11:18+00:00", "who": "operator", "from_": "v2", "to": "v1", "why": "demo: show retrieval change"}
+{"ts": "2026-12-19T03:11:26+00:00", "who": "operator", "from_": "v1", "to": "v2", "why": "demo complete"}
